@@ -42,7 +42,7 @@ const scenes=[
   ['channel',830,485,'Jules selects #launch. The agent starts building a daily report in n8n.'],
   ['workflow',870,510,'The agent connects the receipt log and deducts preorders at each warehouse.'],
   ['saved',880,510,'The agent saves the workflow, switched off, and tests it on PO 1842.'],
-  ['preview',980,570,'The Slack preview shows 350 remaining pairs for launch. Nothing has been posted.'],
+  ['preview',980,570,'1,200 passed inspection. After 850 preorders, 350 pairs remain. The Slack report is a preview.'],
   ['result',840,470,'The receipt calculation and Slack report preview are saved to team memory.']
 ]
 window.operationsScene=(stops,ctx)=>{
@@ -123,7 +123,7 @@ window.operationsScene=(stops,ctx)=>{
   // The desk player has its own canvas so the story camera never moves.
   window.artStage.stockReplay=ready.then(()=>canvas=>{
     const c=canvas.getContext('2d',{alpha:false})
-    const paint=makeScreen(c,assets)
+    const paint=makeScreen(c,assets,true)
     return seconds=>{
       const pan=smooth(seconds,2.85,4.2)
       // Frame the four lines of the launch calculation between the
@@ -155,10 +155,10 @@ window.operationsScene=(stops,ctx)=>{
     if(ctx.globalAlpha>0)screen(t-1,read(t),w/h<.94)
     ctx.restore()
   }
-  return {ready,project,glass,enter}
+  return {box,ready,project,glass,enter}
 }
 
-function makeScreen(c,imgs){
+function makeScreen(c,imgs,replay=false){
   const paper=document.getElementById('pencil')
   const rect=(x,y,w,h,r,fill,border)=>{
     c.beginPath();c.roundRect(x,y,w,h,r)
@@ -219,6 +219,7 @@ function makeScreen(c,imgs){
     fade(sent,()=>{
       c.beginPath();c.rect(x+17,top+16,width-34,replyHeight*sent);c.clip()
       c.drawImage(imgs[panel],x+17,top+16,width-34,replyHeight)
+      if(!window.orderMemory.band && !replay)window.orderMemory.reply(c,portrait,x+17,top+16,width-34)
     })
     const bx=x+17,bw=width-34-action
     rect(bx,950-extra,bw,52+extra,12,'#272420',writing?'#a6987b':'#4c4742')
@@ -348,6 +349,7 @@ function makeScreen(c,imgs){
       rect(254,878,1090,160,1,'#211f1b')
       chat(t,value,portrait)
     })
+    if(!replay)window.orderMemory.draw(c,t<10?'recall':'balance',t,portrait)
     window.teamMemory(c,imgs,t-14,portrait,true)
 
     // The ink, pencil hatching and reflection live on the glass, never

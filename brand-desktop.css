@@ -24,21 +24,19 @@
 #desktop .dk-bar { background-color: #132648; border-color: #ffffff19 }
 #desktop .dk-bar button { color:var(--dk-muted) }
 #desktop .dk-bar button:hover { color:var(--dk-cream) }
-#desktop .dk-window, #desktop #desk-chat { background:var(--dk-window);box-shadow:var(--dk-shadow) }
+#desktop .dk-window { background:var(--dk-window);box-shadow:var(--dk-shadow) }
 #desktop .dk-window header { background:var(--dk-chrome); border-bottom:1px solid #ffffff0f }
 #desktop .dk-window:focus-within header { background:var(--dk-focus) }
 #desktop .window-dots i { background:#8b96a8 }
 #desktop .dk-window h2 svg { color:var(--dk-muted) }
-#desktop #desk-chat { background:var(--dk-chrome) }
-#desktop .dk-assistant { background:#e6ff4f }
-#desktop #desk-task, #desktop #wl-email {
+#desktop #wl-email {
   color:var(--dk-cream);
   background:var(--dk-well);
   border:1px solid var(--dk-hair);
   outline:none;
 }
-#desktop :is(#desk-task,#wl-email):focus { border-color:var(--dk-muted); box-shadow:0 0 0 1px var(--dk-muted) }
-#desktop :is(#desk-task,#wl-email)::placeholder { color:#b4bdce; opacity:1 }
+#desktop #wl-email:focus { border-color:var(--dk-muted); box-shadow:0 0 0 1px var(--dk-muted) }
+#desktop #wl-email::placeholder { color:#b4bdce; opacity:1 }
 #desktop #wl-email[aria-invalid=true] { border-color:#ffb796; box-shadow:none }
 #desktop #wl-error { color:#ffb796 }
 #desktop #wl-info,#desktop #wl-next { color:#d5dae4 }

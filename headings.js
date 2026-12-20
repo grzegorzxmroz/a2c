@@ -56,6 +56,11 @@ window.officeTitles=function(day,relay,stops,replay){
     show(outcome,second*reveal*(1-ramp(t,2.52,2.98)))
     veil.classList.toggle('side',!tall)
     veil.classList.toggle('zoom',tall)
+    // The brass plaque crosses the second caption only on the approach.
+    const sign=ramp(u,58,60)*(1-ramp(u,62,65))
+    const closeup=window.orderMemory.band?0:ramp(u,81.85,82.8)*(1-ramp(u,83.1,83.86))
+      +ramp(u,91,91.85)*(1-ramp(u,92,93.5))+ramp(u,97.9,99)*(1-ramp(u,99,99.9))
+    veil.style.setProperty('--edge-fade',sign+closeup)
     veil.style.opacity=(first+second)*(1-ramp(t,.41,.8))
     // The same second sentence tracks the monitor as it becomes the site.
     const arrival=onGlass?1:0
@@ -94,7 +99,6 @@ window.officeTitles=function(day,relay,stops,replay){
     desktop.style.setProperty('--arrive',openingDesk)
     // The app shell follows the logo. The windows settle as the last words leave the glass.
     desktop.style.setProperty('--shell',ramp(t,2.38,3.18))
-    desktop.style.setProperty('--chat',ramp(t,2.72,3.51))
     desktop.style.setProperty('--film',ramp(t,2.88,3.69))
     desktop.style.setProperty('--signup',ramp(t,3.01,3.91))
     desk.draw(t===4,openingDesk>0)

@@ -66,3 +66,47 @@
   font-size: clamp(12px,1vw,16px);
   padding: .16em .5em;
 }
+
+/* An example opens in this window. Leave just one play control on the poster. */
+#desk-film { container-type:inline-size }
+#desktop #desk-film-title:focus-visible { outline:2px solid var(--dk-cream); outline-offset:3px }
+#desktop .chapters {
+  padding:clamp(16px,1.5vw,25px);
+  display:flex;
+  align-items:center;
+  gap:1.5em;
+  justify-content:space-between;
+  font-size:clamp(14px,1.2vw,19px);
+  font-weight:500;
+}
+#desktop .chapter-list { position:relative; flex:none }
+#desktop .chapter-list svg { position:absolute; right:.85em; top:calc(50% - 8px) }
+#desktop .chapter-list select {
+  font:inherit;
+  letter-spacing:inherit;
+  width:13em;
+  padding:0 2.4em 0 1em;
+  height:clamp(44px,3.55vw,57px);
+  background:var(--dk-chrome);
+  color:var(--dk-cream);
+  border:1px solid var(--dk-hair);
+  appearance:none;
+  border-radius:9px;
+  cursor:pointer;
+}
+#desktop .chapter-list select:hover { background:var(--dk-focus) }
+#desktop .chapter-list select:focus-visible { outline:2px solid var(--dk-cream); outline-offset:2px }
+@container (max-width:600px) {
+  #desktop .chapters { padding:13px; font-size:14px; align-items:stretch; flex-direction:column; gap:9px }
+  #desktop .chapter-list select { width:100%; font-size:16px; height:44px }
+}
+@container (max-width:345px) {
+  #desktop .chapters { font-size:13px; padding:10px; gap:7px }
+}
+@media (max-height:540px) {
+  #desktop .chapters { padding:8px 10px; gap:6px; font-size:13px }
+  #desktop .chapter-list select { height:36px; font-size:14px }
+}
+@media (max-height:460px) and (orientation:portrait) {
+  #desktop .chapters label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+}

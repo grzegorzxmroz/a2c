@@ -178,7 +178,7 @@
   const stock=window.stockDesk({projection,applyCamera})
   const keys=[-1,0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,47,50,52,55,57,60,63,66,68,71,74,76,77,78,80,83,84,86,88,91,92,95,96,98,99,100,101,104]
   const captions=[
-    ['start','Work done by people. Work done by agents.'],
+    ['start','Your team works across tools. Your team directs agents.'],
     ['office','AI helps, but the work is done by you.'],
     ['arrive','Maya has ChatGPT and Klaviyo open in two tabs.'],
     ['answer','ChatGPT suggests the subject and preview text for a shoe launch.'],
@@ -208,15 +208,19 @@
   const end=keys.length-1
   const stopFor=key=>keys.indexOf(key)
   const entries={start:0,dayform:1,compare:1,check:stopFor(8),sizes:stopFor(12),manual:stopFor(47),
-    doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),
+    doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),exclude:stopFor(83),recall:stopFor(92),
     operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end,about:end}
   const cover=$('cover'),nav=$('routeNav'),header=document.querySelector('.openingNav')
+  const [dayProgress,relayProgress]=header.querySelectorAll('.progress i')
   let playing=false
   let drawn=NaN,through=0
   // The wide office is one shared stop. The laptop moves in office space,
   // then the camera rejoins the existing corridor at key 47.
-  function routeVisible(x){
-    nav.hidden=x===end||(x===0&&!playing)
+  function routeVisible(x,paused=false){
+    // A paused visitor must be able to resume until the desktop is interactive.
+    const pausedAtEnd=paused&&x>end-.73&&x<end
+    nav.hidden=(!pausedAtEnd&&x>=end-.45)||(x===0&&!playing)
+    nav.style.opacity=pausedAtEnd?1:1-smooth(x,end-.73,end-.45)
   }
   function render(x){
     const waiting=x>through&&x!==end
@@ -251,6 +255,8 @@
     header.inert=u>102.05
     header.style.opacity=1-smooth(u,101.7,102.23)
     header.style.setProperty('--reading',smooth(x,.22,.85))
+    dayProgress.style.setProperty('--played',clamp(x/entries.doors))
+    relayProgress.style.setProperty('--played',clamp((x-entries.doors)/(entries.outcome-entries.doors)))
     if(x===0 && prior>0)titles.desk.film.reset()
     if(Number.isInteger(x)&&prior!==x)put($('spoken'),stops[x].description)
     prior=x
@@ -286,11 +292,11 @@
   const playback=window.makePlayback({controller,keys,limit:()=>through,change(active){
     playing=active
     nav.classList.toggle('running',active)
-    routeVisible(controller.position)
+    routeVisible(controller.position,!active)
   }})
   function seek(x){playback.stop();controller.go(x)}
 
-  // Get a demo pauses at the current frame. The same form lands on the desktop.
+  // The waitlist pauses at the current frame. The same form lands on the desktop.
   const signup=$('waitlist-dialog')
   const resolveName=name=>({film:'about',contact:'waitlist'})[name]||name
   const hash=()=>resolveName(location.hash.slice(1)||'start')
@@ -340,6 +346,11 @@
     if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
     e.preventDefault()
     goLink(link.dataset.view||link.hash.slice(1))
+    if(link.id==='skip-story'){
+      // Re-entering from a minimized film or a stock replay keeps that state.
+      const target=document.querySelector('#desk-film:not([hidden]) :is(#desk-film-title,#stock-back):not([hidden]), #desktop [data-view="about"]:not([hidden])')
+      target?.focus({preventScroll:true})
+    }
   })
   addEventListener('popstate',e=>restore(e.state))
   history.scrollRestoration='manual'

@@ -6,7 +6,7 @@ window.mountFilm = (host,title) => {
   panel.setAttribute('aria-labelledby','desk-film-title')
   panel.innerHTML = `
     <header>
-      <h2 id="desk-film-title">${title('movie','About a2c')}</h2>
+      <h2 id="desk-film-title" tabindex="-1">${title('movie','About a2c')}</h2>
       <button id="stock-back" type="button" hidden>← About a2c</button>
       <button id="stock-toggle" type="button" hidden>Pause</button>
       <button type="button" id="film-minimize" aria-label="Minimize About a2c">
@@ -23,6 +23,21 @@ window.mountFilm = (host,title) => {
         <span class="film-play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.7a1.5 1.5 0 0 1 2.26-1.3L21 10.7a1.5 1.5 0 0 1 0 2.6L8.26 20.6A1.5 1.5 0 0 1 6 19.3Z" fill="currentColor"/></svg></span>
         <span class="film-time">1:27</span>
       </button>
+    </div>
+    <div class="chapters">
+      <label id="task-label" for="choose-task">What would you like to hand off to agents?</label>
+      <div class="chapter-list">
+        <select id="choose-task" aria-labelledby="task-label task-action">
+          <option value="" id="task-action" disabled selected>Watch an example</option>
+          <option value="stock">Check stock after preorders</option>
+          <option value="37">Win back shoppers</option>
+          <option value="45">Dispute a chargeback</option>
+          <option value="53">Test a product page</option>
+          <option value="61">Create Meta ads</option>
+          <option value="70">Share team memory</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+      </div>
     </div>`
   host.querySelector('.dk-windows').prepend(panel)
   const thumb = host.querySelector('[data-view="about"]')
@@ -132,6 +147,18 @@ window.mountFilm = (host,title) => {
     })
   }
   start.onclick = () => playAt(0)
+  // The selector is a list of actions. Reset it on use so choosing the same
+  // chapter again also works. The inventory check lives in the story, and
+  // opening it preserves both the film position and the email draft.
+  const choose=panel.querySelector('#choose-task')
+  choose.onfocus=pause
+  choose.onchange=()=>{
+    const chapter=choose.value
+    if(!chapter)return
+    choose.selectedIndex=0
+    if(chapter==='stock')playStock()
+    else playAt(Number(chapter))
+  }
   addEventListener('pagehide',pause)
   open()
   return {open,pause,reset,playAt,playStock}

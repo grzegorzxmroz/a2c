@@ -211,6 +211,7 @@
           f.zoom*=k
         }
       }
+      window.orderMemory.focus(f,w,h,progress,second,second?jules.box:mira.box)
       screen=second>=stopJules?jules.enter(second-stopJules,f,w,h):null
       const g=day.project(min(u,4)),inHall=p>=0
       doorWall=g

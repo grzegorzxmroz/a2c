@@ -12,19 +12,22 @@ window.makePlayback=function({controller,keys,limit,change}){
     7:[545,99],8:[593,702],9:[253,180],10:[363,144],11:[221,63],
     12:[292,756],13:[221,72],14:[482,270],15:[205,621],
     // Brake at the two signs and leave time to read before the second door opens.
-    47:[648,306],50:[348,0],52:[205,0],55:[420,2000],57:[390,0],
+    47:[648,306],50:[348,0],52:[205,0],55:[420,1200],57:[390,0],
     60:[300,0],63:[269,0],66:[269,0],68:[253,405],
     // Excluding the 850 preorders, asking for a budget and saving the drafts.
     71:[585,171],74:[1169,279],76:[458,153],77:[245,531],78:[245,801],
-    80:[498,198],83:[774,432],84:[356,585],
+    80:[498,198],83:[774,832],84:[356,585],
     // Receiving uses the same 850 preorders before preparing the report.
-    86:[490,59],88:[514,171],91:[1225,243],92:[277,864],95:[995,828],
+    86:[490,59],88:[514,171],91:[1225,243],92:[277,1264],95:[995,828],
     96:[324,189],98:[608,90],99:[427,855],100:[403,549],
     101:[553,549],104:[838,0]
   }
   const total=keys.slice(1).reduce((sum,key)=>sum+timing[key][0]+timing[key][1],0)
-  start.title='Play story · '+Math.round(total/1000)+' seconds'
-  let active=false, frame=0, last=0, previous=0
+  const length=Math.ceil(total/1000)
+  const label='Play story · '+length+'s'
+  start.title='Play story · '+length+' seconds'
+  start.querySelector('span').textContent=label
+  let active=false, frame=0, last=0, previous=0, focusNext=false
   let step=0, elapsed=0, origin=0, duration=0
   function cue(u){
     step=Math.floor(u)+1
@@ -38,9 +41,9 @@ window.makePlayback=function({controller,keys,limit,change}){
     button.innerHTML=active?pauseIcon:play
     button.title=active?'Pause story':'Play story'
     button.setAttribute('aria-label',button.title)
-    start.setAttribute('aria-label',button.title)
+    start.setAttribute('aria-label',active?button.title:start.title)
     start.classList.toggle('is-playing',active)
-    start.querySelector('span').textContent=button.title
+    start.querySelector('span').textContent=active?button.title:label
   }
   function pause(){
     if(!active)return
@@ -63,7 +66,8 @@ window.makePlayback=function({controller,keys,limit,change}){
       const travel=keys[step]===55?t+t*t*(1-t):keys[step]===57?t*t*(2-t):t
       const k=reduced.matches?Number(t===1):walk?travel:(.45*t+.55*t*t*(3-2*t))
       const x=t===1?step:origin+(step-origin)*k
-      const focusNext=step===keys.length-1&&document.activeElement===button
+      // The control fades out before the workspace can accept focus.
+      if(step===keys.length-1&&document.activeElement===button)focusNext=true
       if(x!==previous){controller.present(x);previous=x}
       if(elapsed>=duration+timing[keys[step]][1]){
         if(step===keys.length-1){
@@ -83,6 +87,7 @@ window.makePlayback=function({controller,keys,limit,change}){
     if(active)return
     const x=controller.position
     if(x>=keys.length-1)return
+    focusNext=false
     controller.freeze()
     if(!step||previous!==x)cue(x)
     previous=x
