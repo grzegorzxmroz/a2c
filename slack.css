@@ -1,0 +1,162 @@
+/* One browser tab. The laptop applies its paper grain to the whole glass. */
+#nSlack{
+  --os-ink:#302a28;--os-plum:#4d263e;--os-berry:#653952;--os-paper:#fffaf2;
+  --os-rule:#d7cbc2;--os-muted:#716761;--os-pitch:117px;--os-audience:893px;
+  position:absolute;inset:102px 0 0;overflow:hidden;isolation:isolate;pointer-events:none;
+  font:450 21px/1.26 DeskGeist,Inter,Arial,sans-serif;letter-spacing:-.02em;
+  color:var(--os-ink);background:var(--os-plum);text-align:left;
+}
+#nSlack,#nSlack *{box-sizing:border-box}
+#nSlack [hidden]{display:none!important}
+#nSlack [data-os]{
+  display:block;flex:none;width:1em;height:1em;color:inherit;
+  fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+#nSlack svg{width:100%;height:100%;display:block}
+#nSlack [data-os="more"]{stroke-width:3}
+#nSlack :is(.os-top,.os-search,.os-sidebar>div,.os-heading,.os-heading span,.os-tabs,.os-tabs span,
+.os-date,.os-date span,.os-from,.os-toolbar,.os-actions,.os-send){display:flex;align-items:center}
+#nSlack .os-top{height:48px;color:#faeef0;gap:15px;font-size:24px;padding:0 23px 0 299px}
+#nSlack [data-os="right"]{opacity:.55}
+#nSlack [data-os="help"]{margin-left:auto}
+#nSlack .os-search{
+  gap:12px;width:468px;height:34px;padding-left:17px;border-radius:8px;
+  background:#90667e70;border:1px solid #f6e5f112;font-size:19px;
+}
+#nSlack .os-rail{
+  position:absolute;inset:48px auto 0 0;width:72px;color:#fff4ed;
+  display:flex;flex-direction:column;align-items:center;gap:18px;font-size:14px;
+}
+#nSlack .os-rail>div{display:grid;justify-items:center;gap:3px}
+#nSlack .os-rail>div>i{padding:7px 8px;width:44px;height:41px;border-radius:10px}
+#nSlack [data-os="home"]{background:#ffedf32e;fill:currentColor}
+#nSlack .os-team{
+  width:45px;height:45px;align-items:center;background:#e8d8bc;color:#192f4a;
+  border-radius:11px;font:italic 700 33px/1 Georgia,serif;margin:5px 0;
+}
+#nSlack .os-rail>[data-os="plus"]{
+  margin-top:auto;background:#ffe4fc26;width:37px;height:37px;border-radius:50%;padding:7px;
+}
+#nSlack .os-avatar{
+  display:grid;place-items:center;flex:none;position:relative;
+  border-radius:11px;width:60px;height:60px;font-size:31px;font-weight:670;
+  background:#f1d4b0;color:#6b3924;
+}
+#nSlack .os-avatar.os-maya{background:#c9d8c6;color:#32513d}
+#nSlack .os-online:after{
+  content:'';position:absolute;bottom:-3px;right:-4px;width:12px;height:12px;
+  border:2px solid var(--os-plum);background:#60b78c;border-radius:50%;
+}
+#nSlack .os-rail .os-avatar{width:40px;height:40px;font-size:23px;margin-bottom:16px;border-radius:9px}
+#nSlack .os-sidebar{
+  position:absolute;inset:48px auto 8px 72px;width:248px;padding:0 40px 0 10px;
+  background:#ebdfe2;color:#483540;font-size:20px;border-radius:13px 0 0 13px;
+}
+#nSlack .os-sidebar>div{height:44px;padding:0 10px;gap:11px}
+#nSlack .os-sidebar .os-brand{height:62px;font-size:26px;font-weight:710;gap:5px;color:#35232f}
+#nSlack .os-brand [data-os="edit"]{margin-left:auto;font-size:23px}
+#nSlack .os-brand [data-os="down"]{font-size:18px}
+#nSlack .os-sidebar .os-group{margin-top:13px;gap:5px;color:#6d5460;font-size:19px;font-weight:520}
+#nSlack .os-current{color:var(--os-paper);background:var(--os-berry);border-radius:8px;font-weight:600}
+#nSlack .os-sidebar .os-avatar{width:24px;height:24px;font-size:15px;border-radius:5px}
+#nSlack .os-sidebar .os-online:after{width:8px;height:8px;border-color:#ebdfe2;bottom:-1px;right:-3px;background:#358060}
+#nSlack .os-you{font-size:18px;color:#726068}
+#nSlack .os-room{
+  position:absolute;inset:48px 8px 8px 290px;overflow:hidden;
+  border-radius:12px;background:var(--os-paper);box-shadow:-1px 0 2px #4c35332b;
+}
+#nSlack .os-heading{
+  width:var(--os-audience);height:60px;gap:17px;padding:0 21px 0 24px;
+  font-weight:710;font-size:31px;letter-spacing:-.03em;
+}
+#nSlack .os-heading span{
+  justify-content:center;gap:7px;padding:0 9px;border:1.4px solid var(--os-rule);
+  height:36px;border-radius:9px;font-size:22px;font-weight:525;color:#554b47;
+}
+#nSlack .os-heading span:nth-of-type(2){margin-left:auto}
+#nSlack .os-heading [data-os="hash"]{stroke-width:2.4;margin-right:-11px}
+#nSlack .os-heading [data-os="down"]{font-size:16px}
+#nSlack .os-heading :is([data-os="search"],[data-os="more"]){font-size:24px}
+#nSlack .os-heading [data-os="more"]{transform:rotate(90deg)}
+#nSlack .os-tabs{
+  height:43px;gap:28px;padding-left:25px;border-bottom:1.5px solid var(--os-rule);
+  color:#665d56;font-weight:510;
+}
+#nSlack .os-tabs span{height:100%;gap:8px}
+#nSlack .os-tabs span:first-child{color:#352632;border-bottom:3px solid var(--os-berry);font-weight:620}
+
+/* The date and Maya's line move up by half a post as Nina's reply arrives. */
+#nSlack .os-history{
+  position:absolute;top:103px;bottom:228px;left:0;width:var(--os-audience);
+  display:flex;align-items:center;overflow:hidden;
+}
+#nSlack .os-conversation{
+  position:relative;width:100%;transform:translateY(calc(-.5 * var(--os-pitch) * var(--os-push,0)));
+}
+#nSlack .os-date{justify-content:center;position:relative;margin:0 0 17px}
+#nSlack .os-date:before{content:'';position:absolute;height:1px;left:0;right:0;background:var(--os-rule)}
+#nSlack .os-date span{
+  z-index:1;background:var(--os-paper);border:1.5px solid var(--os-rule);border-radius:24px;
+  font-size:19px;font-weight:585;height:37px;padding:0 15px 0 20px;gap:8px;
+  box-shadow:0 1px 2px #412d2514;
+}
+#nSlack .os-post{position:relative;padding-left:105px}
+#nSlack .os-post .os-avatar{position:absolute;left:28px;top:4px}
+#nSlack .os-from{font-size:30px;font-weight:700;gap:13px;height:38px;letter-spacing:-.025em}
+#nSlack .os-from span{font-size:20px;color:var(--os-muted);font-weight:430;letter-spacing:-.02em}
+#nSlack .os-copy{font-size:40px;font-weight:470;line-height:47px;letter-spacing:-.022em;white-space:nowrap}
+#nSlack .os-reply{position:absolute;top:calc(54px + var(--os-pitch));width:100%}
+
+/* Fixed screen coordinates for the browser's pointer at all four stops. */
+#nSlack .os-compose{
+  position:absolute;left:25px;right:34px;bottom:21px;height:207px;
+  border-radius:16px;background:#fffcf6;border:2px solid #baafa6;
+  box-shadow:0 1px 3px #55382412;overflow:hidden;
+}
+#nSlack.os-focus .os-compose{border-color:#645951;box-shadow:0 1px 4px #5538241c}
+#nSlack .os-toolbar{
+  height:52px;padding-left:21px;gap:19px;font-size:23px;color:#746d66;background:#f5efe8;
+}
+#nSlack .os-toolbar span{width:1px;height:23px;background:#d6cdc4}
+#nSlack [data-os="bold"]{stroke-width:2.75}
+#nSlack #opMessage{
+  position:absolute;inset:54px 19px auto;height:92px;white-space:nowrap;
+  font-size:37px;line-height:46px;font-weight:455;letter-spacing:-.022em;
+}
+#nSlack:not(.os-written) #opMessage:before{
+  content:'Message #launch';position:absolute;left:3px;top:0;color:#807870;font-size:30px;
+}
+#nSlack.os-focus #opMessage span:last-child:not(:empty):after,
+#nSlack.os-focus #opMessage span:first-child:has(+ span:empty):after{
+  content:'';display:inline-block;width:2px;height:1em;vertical-align:-.14em;background:#433938;
+}
+#nSlack .os-actions{
+  position:absolute;inset:auto 15px 10px 16px;height:47px;gap:22px;
+  color:#695e57;font-size:28px;
+}
+#nSlack .os-actions span:first-of-type{text-decoration:underline;text-underline-offset:5px;font-weight:510;font-size:25px}
+#nSlack .os-actions>[data-os="plus"]{padding:6px;border-radius:50%;width:40px;height:40px;background:#eee7df}
+#nSlack [data-os="camera"]{margin-left:10px}
+#nSlack .os-send{
+  margin-left:auto;border-radius:9px;overflow:hidden;color:#a39b92;
+  background:#f1ede5;height:47px;
+}
+#nSlack .os-send>[data-os="down"]{width:43px;height:25px;padding:0 11px;border-left:1.5px solid #99887d50}
+#nSlack #opSend{
+  display:grid;place-items:center;width:57px;height:47px;appearance:none;
+  background:transparent;border:0;padding:0;color:inherit;font:inherit;pointer-events:none;
+}
+#nSlack.os-written .os-send{background:#107858;color:#fffaf5}
+#nSlack.os-written .os-send>[data-os="down"]{border-color:#e4ffea65}
+#nSlack.os-pressed #opSend{background:#07553e}
+#nSlack.os-pressed #opSend i{transform:scale(.91)}
+
+/* The phone camera sees the central 650 px of the same laptop. */
+#nSlack.os-compact{--os-pitch:149px;--os-audience:620px}
+#nSlack.os-compact .os-top{padding-left:308px}
+#nSlack.os-compact .os-search{width:435px}
+#nSlack.os-compact .os-room{left:275px}
+#nSlack.os-compact .os-sidebar{padding-right:53px}
+#nSlack.os-compact .os-compose{left:19px;right:auto;width:609px}
+#nSlack.os-compact .os-copy span,#nSlack.os-compact #opMessage span:last-child:not(:empty){display:block}
+#nSlack.os-compact #opMessage{font-size:39px}

@@ -1,0 +1,85 @@
+/* Only the two company headings and their closing lines are narration. */
+#stage #type p,#stage #mira-line,#stage #jules-line,#stage #sam-line{display:none}
+#stage #manual,#stage #outcome{
+  position:absolute;z-index:3;pointer-events:none;color:#172a38;
+  margin:0;white-space:nowrap;letter-spacing:-.033em;font:400 min(2.82vw,4.92vh)/.966 Instrument,Georgia,serif;
+  opacity:0;
+}
+@font-face{font-family:Instrument;src:url(media/InstrumentSerif-Italic-08939b8bdf53.ttf) format("truetype");font-style:italic;font-display:block}
+#stage #manual{
+  top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;
+  font-size:min(8.7vw,10.6vh);line-height:1;letter-spacing:-.032em;
+  color:#202d38;isolation:isolate;display:flex;flex-direction:column;
+}
+#manual canvas{
+  position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:7.2em;height:4.64em;pointer-events:none;
+}
+/* The ink clips to the span's painting area. Keep descenders and
+   italic overhangs inside it without changing line spacing. */
+#manual span{display:block;padding:.28em .14em;margin:-.28em -.14em}
+#manual em{position:relative;font-style:italic}
+#manual svg{
+  position:absolute;width:1.19em;height:auto;left:.09em;bottom:-.086em;
+  clip-path:inset(0 var(--pencil,0%) 0 0);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  #manual span{
+    background:#202d38 var(--lead,none) repeat;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+}
+@media (max-aspect-ratio: 2/3){
+  #stage #manual{font-size:min(13.1vw,7.2vh)}
+}
+@media (forced-colors:active){
+  #manual span{-webkit-text-fill-color:CanvasText}
+  #manual canvas{visibility:hidden}
+}
+#stage #relayHeading.reading{display:block}
+#stage #relayHeading.reading span{display:block}
+#stage #relayHeading.reading br{display:none}
+#stage #outcome{
+  z-index:7;color:#f4f0e8;text-align:center;transform:translate(-50%,-50%);
+  font-size:min(var(--letter),8.8vw,14vh);line-height:1.04;
+}
+#stage #titlePaper{
+  background:radial-gradient(ellipse 29% 42% at 1% 4%,#fbeee0 2%,#fbeee0f5 41%,#fbeee0bc 56%,#fbeee000 94%);
+}
+@media (max-aspect-ratio:1/1){
+  #stage #relayHeading.reading{display:flex}
+  #stage #titlePaper{background:linear-gradient(#fbeee0 0%,#fbeee0fa 6%,#fbeee000 12%)}
+}
+/* The final workspace keeps the warm graphite and paper grain of the glass.
+   Put the grain above the artwork, out of the input and focus paths. */
+#stage #desktop{
+  --dk-surface:#332e28;--dk-chrome:#342f2a;--dk-cream:#f7ecdb;
+  z-index:6;transform-origin:center;opacity:0;
+  background:radial-gradient(ellipse at 38% 30%,#443f36 0%,#37332d 47%,#2d2924 100%);
+}
+#desktop .dk-grain{
+  position:absolute;inset:0;width:100%;height:100%;opacity:.30;
+  z-index:3;pointer-events:none;
+}
+#desktop .dk-bar{background:#312c26cc;border-color:#f5ddbd22}
+#desktop .dk-bar img{height:auto}
+#desktop #dk-question{
+  font-family:Instrument,Georgia,serif;font-weight:400;letter-spacing:-.033em;
+  font-size:min(5.35vw,10.6vh,104px);line-height:1;
+}
+#desktop .dk-chat{background:#48423b;border-color:#827462}
+#desktop .dk-chat textarea{background:#312d27}
+#desktop .dk-snapshot .dk-content,#desktop #dk-panel>.dk-content{background:#fbf0df}
+#desktop .dk-space{transform:scale(calc(.91 + .09 * var(--arrive)))}
+#stage #approachLogo{position:absolute;z-index:8;pointer-events:none;height:auto;transform:translateY(-50%)}
+#desktop[inert] .dk-bar img{opacity:0}
+#desktop .dk-bar button,#desktop .dk-center{opacity:var(--page)}
+#desktop .dk-center{translate:0 calc(16px - 16px * var(--page))}
+#desktop .dk-thumb{translate:calc(-121% + 121% * var(--cards)) 0}
+#desktop .dk-thumb:nth-child(n+3){translate:calc(121% - 121% * var(--cards)) 0}
+#desktop .dk-thumb .dk-label{opacity:var(--page)}
+@media (max-width:740px) and (orientation:portrait), (max-width:900px) and (min-height:820px) {
+  #stage #outcome{font-size:min(var(--letter),11.4vw,14vh)}
+  #desktop .dk-thumb,#desktop .dk-thumb:nth-child(n+3){translate:0 calc(45vh - 45vh * var(--cards))}
+  #desktop #dk-question{font-size:min(9.9vw,6.15vh,64px)}
+}
