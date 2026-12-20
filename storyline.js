@@ -170,16 +170,15 @@
     }
     if(u>=3)pointer.style.opacity=1
   }
-  // Keys are positions in the original illustration. Only chosen beats become
-  // wheel destinations. Every intervening camera position remains reversible.
+  // Keys are positions in the original illustration, timed by play.js.
   const source=Array.from({length:48},()=>({}))
   const route=window.mountPassage(source)
   if(source.length!==101||source[68].id!=='team')throw Error('Office illustration has changed')
-  const titles=window.officeTitles($('firstHeading'),$('relayHeading'),source,()=>goLink('start'))
+  const titles=window.officeTitles($('firstHeading'),$('relayHeading'),source,()=>{goLink('start');playback.start()})
   const stock=window.stockDesk({projection,applyCamera})
   const keys=[-1,0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,47,50,52,55,57,60,63,66,68,71,74,76,77,78,80,83,84,86,88,91,92,95,96,98,99,100,101,104]
   const captions=[
-    ['start','Work done by people. Work done by agents. Scroll to compare the old and new ways of working.'],
+    ['start','Work done by people. Work done by agents.'],
     ['office','AI helps, but the work is done by you.'],
     ['arrive','Maya has ChatGPT and Klaviyo open in two tabs.'],
     ['answer','ChatGPT suggests the subject and preview text for a shoe launch.'],
@@ -199,25 +198,25 @@
   ]
   const stops=keys.map((key,i)=>{
     const [id,description]=captions[i]||[source[key]?.id,source[key]?.description]
-    if(key===101)return {id:'outcome',description:'You prompt. AI does the work.',walk:true,duration:490,fastDuration:240}
-    // Keep the last move on the glass until the workspace is ready for input.
-    if(key===104)return {id:'desktop',description:'About a2c. Join the waitlist. What would you like to hand off to agents?',walk:true,duration:970,fastDuration:440}
-    const moving=[0,1,7,8,86,88].includes(key)||(key>=47&&key<=71)
-    const duration=moving?([0,1,7,47,71].includes(key)?645:key===8?735:430):1120
-    return {id,description,duration,walk:moving,fastDuration:Math.round(duration*.47)}
+    if(key===55)return {id:'doors',description:'Now see how it should work.'}
+    if(key===101)return {id:'outcome',description:'You prompt. AI does the work.'}
+    if(key===104)return {id:'desktop',description:'About a2c. Join the waitlist. What would you like to hand off to agents?'}
+    return {id,description}
   })
   const end=keys.length-1
   const stopFor=key=>keys.indexOf(key)
   const entries={start:0,dayform:1,compare:1,check:stopFor(8),sizes:stopFor(12),manual:stopFor(47),
     doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),
     operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end,about:end}
-  const cover=$('cover'),nav=$('routeNav'),forward=$('forward'),shortcut=$('shortcut')
+  const cover=$('cover'),nav=$('routeNav'),header=document.querySelector('.openingNav')
+  // Keep the compact masthead available for the side-by-side design review.
+  header.querySelector('.story-title').hidden=new URLSearchParams(location.search).get('title')!=='1'
   let playing=false
   let drawn=NaN,through=0
   // The wide office is one shared stop. The laptop moves in office space,
   // then the camera rejoins the existing corridor at key 47.
-  function routeVisible(x,blocked=false){
-    nav.hidden=x===end||(!playing&&(x===0||blocked))
+  function routeVisible(x){
+    nav.hidden=x===end||(x===0&&!playing)
   }
   function render(x){
     const waiting=x>through&&x!==end
@@ -244,13 +243,15 @@
     if(!cover.hidden)animateSpread(coverLocked?0:x)
     if(opening)cameraAt=-1
     if(x!==end)route.draw(max(0,u-47),cameraMatrix,pos)
-    titles.draw(u,route.screen)
+    titles.draw(u,route.screen,route.doorWall)
     $('waiting').hidden=!waiting
-    routeVisible(x,coverLocked)
-    if(x>=entries.relay && document.activeElement===shortcut)forward.focus({preventScroll:true})
-    shortcut.hidden=x>=entries.relay
+    routeVisible(x)
+    // Keep the site header until the monitor turns into the app's own bar.
+    header.hidden=u>=102.23
+    header.inert=u>102.05
+    header.style.opacity=1-smooth(u,101.7,102.23)
+    header.style.setProperty('--reading',smooth(x,.22,.85))
     if(x===0 && prior>0)titles.desk.film.reset()
-    nav.style.setProperty('--progress',x/end)
     if(Number.isInteger(x)&&prior!==x)put($('spoken'),stops[x].description)
     prior=x
   }
@@ -259,7 +260,7 @@
     const spread=$('spread'),img=$('today').querySelector('img')
     const hidden=cover.hidden;cover.hidden=false
     front={y:spread.offsetTop,width:img.offsetWidth,left:spread.offsetLeft+img.offsetLeft,
-      top:spread.offsetTop+img.offsetTop,frame:window.dayLayout(w,h)}
+      top:spread.offsetTop+img.offsetTop-stage.offsetTop,frame:window.dayLayout(w,h)}
     cover.hidden=hidden
   }
   function animateSpread(x){
@@ -279,19 +280,16 @@
   }
   layout();measure();measureSpread()
   $('cover').after($('waiting'))
-  const controller=makeScroll({stops,render,container:document.querySelector('main')})
-  $('prev').onclick=controller.prev
-  forward.onclick=controller.next
-
+  const controller=window.makePlayhead({stops,render})
   const playback=window.makePlayback({controller,keys,limit:()=>through,change(active){
     playing=active
     nav.classList.toggle('running',active)
     routeVisible(controller.position)
   }})
-  function seek(x){playback.pause();controller.go(x)}
+  function seek(x){playback.stop();controller.go(x)}
+  window.bindStoryInput({controller,playback,goLink,end})
 
-  // A modal opened on the cover always closes back onto the cover.
-  // Both entry points share one form and keep the story at its current position.
+  // Get a demo pauses at the current frame. The same form lands on the desktop.
   const signup=$('waitlist-dialog')
   const resolveName=name=>({film:'about',contact:'waitlist'})[name]||name
   const hash=()=>resolveName(location.hash.slice(1)||'start')
@@ -301,7 +299,7 @@
     if(signup.open)signup.close()
   }
   function restore(state){
-    playback.pause()
+    playback.stop()
     closeAll()
     const key=hash()
     const pos=state?.pos??entries[key]??0
@@ -310,9 +308,10 @@
     else if(key==='waitlist')window.openWaitlist()
   }
   function goLink(name){
-    playback.pause()
     const key=resolveName(name)
     if(key!=='waitlist'&&!Object.hasOwn(entries,key))return
+    if(key==='waitlist')playback.pause()
+    else playback.stop()
     const here=controller.position
     if(key==='about' && here===end){
       titles.desk.film.open(true)
@@ -323,8 +322,7 @@
     closeAll()
     const target=key==='waitlist'?here:entries[key]
     history.pushState({key,pos:target,under},'', '#'+key)
-    if(key==='dayform'&&here===0&&through>0)controller.next()
-    else if(target!==here)controller.go(target)
+    if(target!==here)controller.go(target)
     if(key==='about')titles.desk.film.open(true)
     else if(key==='waitlist')window.openWaitlist()
   }
@@ -338,7 +336,9 @@
     const link=e.target.closest('a[href^="#"],[data-view]')
     if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
     e.preventDefault()
+    if(link.id==='today'){playback.start();return}
     goLink(link.dataset.view||link.hash.slice(1))
+    if(link.id==='agents')playback.start()
   })
   addEventListener('popstate',e=>restore(e.state))
   history.scrollRestoration='manual'

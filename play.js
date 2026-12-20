@@ -1,4 +1,4 @@
-// The same fractional playhead drives the scroll and the optional guided pass.
+// The first downward gesture and Play story share one playback clock.
 // Each cue lists travel time, then time on the actual result, in milliseconds.
 window.makePlayback=function({controller,keys,limit,change}){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -11,8 +11,8 @@ window.makePlayback=function({controller,keys,limit,change}){
     // Stock check and the Slack reply.
     7:[545,99],8:[593,702],9:[253,180],10:[363,144],11:[221,63],
     12:[292,756],13:[221,72],14:[482,270],15:[205,621],
-    // One uninterrupted walk past both doors.
-    47:[648,306],50:[348,0],52:[205,0],55:[340,108],57:[300,0],
+    // Brake at the two signs and leave time to read before the second door opens.
+    47:[648,306],50:[348,0],52:[205,0],55:[420,2000],57:[390,0],
     60:[300,0],63:[269,0],66:[269,0],68:[253,405],
     // Excluding the 850 preorders, asking for a budget and saving the drafts.
     71:[585,171],74:[1169,279],76:[458,153],77:[245,531],78:[245,801],
@@ -24,7 +24,7 @@ window.makePlayback=function({controller,keys,limit,change}){
   }
   const total=keys.slice(1).reduce((sum,key)=>sum+timing[key][0]+timing[key][1],0)
   start.title='Play story · '+Math.round(total/1000)+' seconds'
-  let active=false, frame=0, last=0, previous=0
+  let started=false, active=false, frame=0, last=0, previous=0
   let step=0, elapsed=0, origin=0, duration=0
   function cue(u){
     step=Math.floor(u)+1
@@ -60,7 +60,8 @@ window.makePlayback=function({controller,keys,limit,change}){
       const t=Math.min(1,elapsed/duration)
       // No easing between consecutive steps of the walk through the corridor.
       const walk=step>=17&&step<=24
-      const k=reduced.matches?Math.round(t):walk?t:(.45*t+.55*t*t*(3-2*t))
+      const travel=keys[step]===55?t+t*t*(1-t):keys[step]===57?t*t*(2-t):t
+      const k=reduced.matches?Number(t===1):walk?travel:(.45*t+.55*t*t*(3-2*t))
       const x=t===1?step:origin+(step-origin)*k
       const focusNext=step===keys.length-1&&document.activeElement===button
       if(x!==previous){controller.go(x);previous=x}
@@ -79,31 +80,26 @@ window.makePlayback=function({controller,keys,limit,change}){
     frame=requestAnimationFrame(tick)
   }
   function run(){
-    if(active){pause();return}
+    if(active)return
     const x=controller.position
     if(x>=keys.length-1)return
-    // Stop any residual scroll before resuming from the visible frame.
-    controller.go(x)
     if(!step||previous!==x)cue(x)
+    started=true
     previous=x
     toggle(true)
     if(document.activeElement===start)button.focus({preventScroll:true})
     last=performance.now()
     frame=requestAnimationFrame(tick)
   }
-  start.onclick=button.onclick=run
-  // Cancel before the scroll controller consumes the gesture, so the first
-  // wheel event or swipe after playback is a real move, even in reverse.
-  for(const name of ['wheel','touchstart','pointerdown','keydown']){
-    addEventListener(name,e=>{
-      if(!active)return
-      if(e.target.closest?.('[data-play]')&&name!=='wheel'&&
-         (name!=='keydown'||e.key===' '||e.key==='Enter'))return
-      if(name==='keydown'&&['Shift','Control','Meta','Alt'].includes(e.key))return
-      pause()
-    },{capture:true,passive:true})
+  function stop(){
+    started=false
+    pause()
+    step=0
   }
+  function switchState(){active?pause():run()}
+  start.onclick=run
+  button.onclick=switchState
   addEventListener('pagehide',pause)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-  return {pause}
+  return {pause,stop,start:run,toggle:switchState,get started(){return started||controller.position>0}}
 }

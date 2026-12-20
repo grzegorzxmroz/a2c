@@ -70,7 +70,7 @@
     const stopMira=stops.findIndex(s=>s.id==='mira-drafts')-stops.findIndex(s=>s.id==='team')
     const jules=window.operationsScene(stops,ctx)
     const stopJules=stops.length-1-stops.findIndex(s=>s.id==='mira-drafts')
-    let screen=null
+    let screen=null, doorWall
     let w,h,ratio,view,d,loaded=false,last=-1
     function layout(){
       d=day.layout()
@@ -213,6 +213,7 @@
       }
       screen=second>=stopJules?jules.enter(second-stopJules,f,w,h):null
       const g=day.project(min(u,4)),inHall=p>=0
+      doorWall=g
       const s=inHall?f.s:g.s,H=inHall?f.H:g.H
       const x=inHall?f.rx-1402*s:g.X(0),T=H+(176-horizon)*s,B=H+(900-horizon)*s
       const L=x+263*s,R=x+591*s
@@ -285,6 +286,6 @@
         ctx.restore()
       }
     }
-    return {layout,draw,firstRoom,roomReady,marketing:mira.ready,stock:jules.ready,get screen(){return screen},get wall(){return d.far},ready:Promise.all([roomReady,mira.ready,jules.ready])}
+    return {layout,draw,firstRoom,roomReady,marketing:mira.ready,stock:jules.ready,get screen(){return screen},get wall(){return d.far},get doorWall(){return doorWall||d.far},ready:Promise.all([roomReady,mira.ready,jules.ready])}
   }
 })()

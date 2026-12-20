@@ -1,7 +1,6 @@
 #routeNav{z-index:13}
 #routeNav.running #playback{background:#1d3443;color:#ffefda}
 #playback svg{width:19px;height:19px}
-#routeNav #shortcut{margin-left:2px}
 html:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
 #waitlist-dialog{
@@ -42,8 +41,6 @@ dialog{overscroll-behavior:contain}
 #waitlist-dialog [data-success]{outline:0}
 @media (max-width:380px){
   #routeNav button,#routeNav a{min-width:36px}
-  #routeNav #shortcut{font-size:12px;padding:0 6px}
-  #promise .compare{font-size:clamp(12px,3.55vw,14px)}
 }
 @media (max-height:550px) and (orientation:landscape) {
   #waitlist-dialog{padding:18px 26px}
@@ -55,8 +52,6 @@ dialog{overscroll-behavior:contain}
 @media (max-height:550px) and (orientation:landscape) {
   #routeNav{left:1.55vw;bottom:1.7vh}
   #routeNav button,#routeNav a{min-width:32px;height:33px}
-  #routeNav #shortcut{font-size:0;padding:0;min-width:34px}
-  #routeNav #shortcut::after{content:"→" / "";font-size:18px}
 }
 
 /* The circle is anchored to the shared edge of the two prints. */
@@ -111,8 +106,8 @@ dialog{overscroll-behavior:contain}
   #spread #today::before{background:linear-gradient(#faeddd,#faeddde6 10%,transparent 23%)}
 }
 @media (max-height:525px) and (orientation:portrait) {
+  #spread #today img{top:calc(44% - 87vw)}
   #promise{top:11%;bottom:68%}
-  #promise .compare{font-size:11px;min-height:23px;max-width:96vw} #spread #today img{top:calc(44% - 87vw)}
   .openingNav .talk{min-height:31px!important;font-size:12px}
   #spread .byline{font-size:12px}
   #spread #agents .byline{margin-top:48px}
