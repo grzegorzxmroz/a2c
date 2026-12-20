@@ -7,7 +7,7 @@
   --accent: #2f3e5b;
 }
 
-#cover, #stage .ink, #stage #manual, #watch span { color: var(--ink) }
+#cover, #stage .ink, #stage #manual { color: var(--ink) }
 /* Fade the deck's cream into the top edge of the warm drawing. Keep
    this layer tied to the headline, as the first office fills the canvas. */
 #cover::after {
@@ -22,17 +22,15 @@
 .openingNav .brand { filter: none }
 #promise h1 em, #stage #manual em, #agents .byline { color: var(--ink) }
 #today .byline { color: var(--accent) }
-.openingNav .talk, #watch svg, #routeNav.running #playback {
+.openingNav .talk, #routeNav.running #playback {
   color: var(--cream);
   background-color: var(--ink);
 }
-.openingNav .talk:hover, #watch:is(:hover, :focus-visible) svg,
+.openingNav .talk:hover,
 #routeNav.running #playback:hover { background-color: var(--accent) }
-#watch svg { box-shadow: 0 3px 14px #0f214432, 0 1px 3px #0f21441a }
 #cover a:focus-visible, #routeNav :focus-visible,
 #waitlist-dialog :focus-visible { outline-color: var(--ink) }
 #cover .roomLink:focus-visible { outline-offset: -3px }
-#watch:focus-visible { outline-color: var(--cream); box-shadow: 0 0 0 7px var(--ink) }
 
 #routeNav, #waiting {
   color: var(--ink);
@@ -118,15 +116,18 @@ main::before { content:""; position:fixed; inset:0 0 auto; height:var(--bar); ba
   .openingNav { font-size:clamp(12px,3.2vw,14px) }
   .openingNav .talk { min-height:36px; padding:.63em .93em }
   .openingNav .brand { width:clamp(42px,12.4vw,60px) }
-  .story-title { font-size:clamp(17px,5vw,24px); text-align:center; left:44% }
+  .story-title { font-size:clamp(17px,5vw,24px); text-align:center }
   .story-title em { display:block }
+}
+@media (max-width:360px) {
+  .openingNav .talk { gap:.28em; padding-inline:.72em }
 }
 @media (max-height:550px) and (orientation:landscape) {
   main { --bar:calc(44px + env(safe-area-inset-top,0px)) }
   .openingNav { font-size:12px }
   .openingNav a { min-height:32px }
   .openingNav .brand { width:44px }
-  .story-title { font-size:min(3.3vw,5.4vh); left:46% }
+  .story-title { font-size:min(3.3vw,5.4vh) }
   .story-title em { display:inline }
   #routeNav { bottom:max(1.7vh,env(safe-area-inset-bottom,0px)) }
   #routeNav :is(a,button) { min-width:34px; width:34px; height:34px }

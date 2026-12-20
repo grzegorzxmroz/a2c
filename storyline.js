@@ -211,8 +211,6 @@
     doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),
     operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end,about:end}
   const cover=$('cover'),nav=$('routeNav'),header=document.querySelector('.openingNav')
-  // Keep the compact masthead available for the side-by-side design review.
-  header.querySelector('.story-title').hidden=new URLSearchParams(location.search).get('title')!=='1'
   let playing=false
   let drawn=NaN,through=0
   // The wide office is one shared stop. The laptop moves in office space,
