@@ -1,7 +1,7 @@
 /* Keep the warm paper continuous through the first camera move. Only the
    ink and controls change. The screens in the drawing have their own UI. */
 #cover, #stage .ink, #routeNav, #waiting,
-#film-dialog, #waitlist-dialog {
+#waitlist-dialog {
   --ink: #0f2144;
   --cream: #f4f0e8;
   --accent: #2f3e5b;
@@ -42,24 +42,6 @@
   box-shadow: 0 2px 9px #0f214414;
 }
 #routeNav :is(button, a):hover { color: var(--ink); background-color: #0f214413 }
-
-/* The movie keeps its native controls and subtitles. */
-#film-dialog {
-  color: var(--cream);
-  background-color: var(--ink);
-  border-color: #f4f0e840;
-  box-shadow: 0 28px 80px -16px #0816339e;
-}
-#film-dialog::backdrop { background: #07142da8 }
-#film-dialog .dismiss:is(:hover, :active) { background-color: var(--accent) }
-#film-dialog .listen:not([hidden]) { color: var(--ink); background-color: var(--cream) }
-#film-dialog .listen:not([hidden]):hover { background-color: white }
-#film-dialog video:fullscreen { background-color: var(--ink) }
-#film-dialog :is(video, button):focus-visible {
-  outline-color: var(--cream);
-  box-shadow: inset 0 0 0 5px var(--ink);
-}
-#film-dialog .listen:focus-visible { box-shadow: none }
 
 /* Shared signup dialog on the two ends of the story. */
 #waitlist-dialog {

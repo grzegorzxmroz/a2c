@@ -20,11 +20,11 @@
   ]
   const badge=key=>'<span class="dk-badge" aria-hidden="true">'+icon(key==='faq'?'faq':'play')+'</span>'
   const labels={faq:'FAQ',about:'About a2c'}
-  const thumb=key=>`<button class="dk-thumb" type="button" data-key="${key}" data-view="${key}" aria-label="${labels[key]}" aria-haspopup="dialog">
+  const thumb=key=>`<button class="dk-thumb" type="button" data-key="${key}" data-view="${key}" aria-label="${labels[key]}" ${key==='faq'?'aria-haspopup="dialog"':'aria-controls="desk-film"'}>
       <span class="dk-paper" aria-hidden="true">
         <span class="dk-snapshot"><span class="dk-strip"><i></i><i></i><i></i>${labels[key]}</span>
         ${key==='faq'?'<span class="dk-content">'+questions.slice(0,5).map(([q])=>'<span class="preview-question">'+q+icon('expand')+'</span>').join('')+'</span>'
-        :'<span class="poster"><img alt="" src="media/a2c-poster-14a6301d8750.jpg"><span>▶　1:27</span></span>'}
+        :'<span class="poster"><img alt="" fetchpriority="low" src="media/poster-3f9e509abc6f.jpg"><span>▶　1:27</span></span>'}
         </span>
       </span>${badge(key)}<span class="dk-label">${labels[key]}</span></button>`
   window.makeDesk=(host,replay)=>{
@@ -38,7 +38,7 @@
           <h2 id="dk-question">What would you like to<br> hand off to agents?</h2>
           <button type="button" id="join" data-view="waitlist" aria-haspopup="dialog">Join the waitlist ${icon('next')}</button>
         </div>
-        <nav class="dk-rail" aria-label="Explore a2c">${thumb('faq')}${thumb('about')}</nav>
+        <nav class="dk-rail" aria-label="Workspace windows">${thumb('faq')}${thumb('about')}</nav>
       </div>
       <dialog id="dk-panel" data-key="faq" aria-labelledby="dk-title" data-native-scroll>
         <div class="dk-titlebar">
@@ -49,6 +49,7 @@
           <div class="dk-faq">${questions.map(([q,a])=>`<details><summary>${q} ${icon('expand')}</summary><p>${a}</p></details>`).join('')}</div>
         </div>
       </dialog>`
+    const film=window.mountFilm(host)
     const panel=host.querySelector('#dk-panel')
     const resize=el=>el.firstElementChild.style.transform='scale('+el.offsetWidth/600+')'
     const observer=new ResizeObserver(entries=>entries.forEach(item=>resize(item.target)))
@@ -75,9 +76,9 @@
       if(host.inert===!isActive)return
       host.inert=!isActive
       if(isActive)papers.forEach(resize)
-      else hide()
+      else {film.pause();hide()}
     }
     const ready=Promise.all([document.fonts.load('535 48px DeskGeist'),...[...host.querySelectorAll('img')].map(img=>img.decode())])
-    return {ready,draw,show,hide}
+    return {ready,draw,show,hide,film}
   }
 })()

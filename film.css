@@ -1,84 +1,121 @@
-/* Keep the underlying scroll position, including when a touch starts on the backdrop. */
-html:has(#film-dialog[open]) { overflow:hidden }
-#film-dialog {
-  --gap:clamp(8px,2.2vmin,28px);
-  --top:max(var(--gap),env(safe-area-inset-top,0px));
-  --right:max(var(--gap),env(safe-area-inset-right,0px));
-  --bottom:max(var(--gap),env(safe-area-inset-bottom,0px));
-  --left:max(var(--gap),env(safe-area-inset-left,0px));
-  --bar:clamp(46px,6.6vh,54px);
-  --viewport:100vh;
-  --height:calc(var(--viewport) - var(--top) - var(--bottom));
-  --width:calc(100vw - var(--left) - var(--right));
-  --picture:calc(var(--height) - var(--bar) - 2px);
-  position:fixed;
-  inset:var(--top) var(--right) var(--bottom) var(--left);
-  margin:auto;
-  box-sizing:border-box;
-  width:min(1200px,var(--width),max(220px,calc(var(--picture) * 16 / 9 + 2px)));
-  max-width:none;
-  max-height:var(--height);
-  padding:0;
-  overflow:hidden;
-  border:1px solid #736859;
-  border-radius:clamp(11px,1.6vmin,17px);
-  background:#39332c;
-  color:#f7ecdb;
-  color-scheme:dark;
-  box-shadow:0 36px 86px -16px #21170d99,0 12px 30px -12px #160f0873;
-  font:500 15px/1.3 DeskGeist,Inter,"Helvetica Neue",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  overscroll-behavior:contain;
+/* The FAQ stays minimized while the visitor can watch the film or sign up. */
+#desktop.film-open .dk-space {
+  grid-template-columns: min(11vw,170px) min(39vw,680px) min(38vw,94vh,880px);
+  grid-template-rows: auto;
+  gap: min(3vw,60px);
+  place-content: center;
 }
-@supports (height:100dvh) {
-  #film-dialog { --viewport:100dvh }
+#desktop.film-open .dk-rail {
+  position: static;
+  grid-area: 1/1;
+  display: block;
+  width: 100%;
+  margin: 0;
 }
-#film-dialog::backdrop { background:rgba(38,32,25,.67) }
-#film-dialog header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  height:var(--bar);
-  padding:0 5px 0 17px;
-  box-shadow:inset 0 1px #fffaef14;
+#desktop.film-open .dk-center {
+  grid-area: 1/2;
+  width: 100%;
+  gap: min(4vh,36px);
+  margin: 0;
 }
-#film-dialog h2 {
-  margin:0;
-  font:inherit;
-  letter-spacing:-.012em;
+#desktop.film-open #dk-question { font-size: min(4.15vw,8vh,76px) }
+#desk-film {
+  grid-area: 1/3;
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  overflow: hidden;
+  border-radius: clamp(10px,1vw,17px);
+  background: var(--dk-chrome);
+  box-shadow: 0 0 0 1px var(--dk-hair), 0 24px 60px -22px #06112db3;
+  opacity: var(--page);
+  translate: 0 calc(16px - 16px * var(--page));
 }
-#film-dialog h2 span { color:#cebda6; margin:0 .14em }
-#film-dialog button {
-  appearance:none;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  padding:0;
-  border:0;
-  border-radius:10px;
-  background:transparent;
-  color:inherit;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+#desk-film header {
+  display: flex;
+  padding-left: 1.1em;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(38px, 5vh, 52px);
+  font-size: clamp(14px,1.08vw,19px);
+  font-weight: 510;
 }
-@media (hover:hover) {
-  #film-dialog button:hover { background:#554d43 }
+#desktop #film-minimize {
+  height: 100%;
+  width: 48px;
+  display: grid;
+  place-items: center;
 }
-#film-dialog button:active { background:#61574b }
-#film-dialog video {
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:16/9;
-  max-height:var(--picture);
-  object-fit:contain;
-  background:#f4f1e9;
+#desktop #film-minimize:hover { background: var(--dk-hair) }
+#desktop #desk-film :is(button,video):focus-visible {
+  outline: 2px solid var(--dk-cream);
+  outline-offset: -3px;
 }
-#film-dialog video:fullscreen { max-height:none; height:100%; background:#312d27 }
-#film-dialog :is(video,button):focus-visible {
-  outline:2px solid #f7ecdb;
-  outline-offset:-4px;
-  box-shadow:inset 0 0 0 5px #342f2a;
+#desk-film .film-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: var(--dk-surface);
+}
+#desk-film :is(video,#film-start,#film-start img) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#desk-film video:fullscreen { background: var(--dk-surface) }
+#desktop #film-start {
+  display: grid;
+  place-items: center;
+}
+#film-start img { object-fit: cover }
+#film-start .film-play {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  width: clamp(48px,5vw,88px);
+  aspect-ratio: 1;
+  background: var(--dk-cream);
+  color: var(--dk-surface);
+  box-shadow: 0 3px 20px #06112d66;
+  transition: transform .2s var(--dk-ease);
+}
+#film-start .film-play svg { width: 44% }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #film-start:hover .film-play { transform: scale(1.07) }
+}
+#film-start .film-time {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  background: #0f2144eb;
+  border-radius: 5px;
+  font-size: clamp(12px,1vw,16px);
+  padding: .16em .5em;
+}
+@media (max-aspect-ratio: 9/10), (max-width:740px) and (orientation:portrait) {
+  #desktop.film-open .dk-space {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: min(5vh,52px);
+  }
+  #desktop.film-open .dk-center { grid-area: 1/1; gap: min(2.8vh,26px) }
+  #desktop.film-open #dk-question { font-size: min(10vw,6.3vh,64px) }
+  #desk-film { grid-area: 2/1; width: min(89vw,51vh,580px) }
+  #desktop.film-open .dk-rail { grid-area: 3/1; width: min(27vw,13.2vh,134px) }
+  #desktop.film-open .dk-thumb { gap: 5px }
+  #desk-film video:not(:fullscreen)::cue { font-size: clamp(12px,3.8vw,16px) }
+}
+@media (max-height:520px) and (orientation:portrait) {
+  #desktop.film-open .dk-space { gap: 3.2vh }
+  #desktop.film-open .dk-thumb .dk-paper { display:none }
+  #desktop.film-open .dk-thumb .dk-badge { position:static }
+  #desktop.film-open .dk-thumb { display:flex;align-items:center;justify-content:center;min-height:38px;gap:8px }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  #desk-film header { height: 32px; font-size: 13px }
+  #desktop.film-open #join { min-height: 38px; padding: .65em 1.1em; font-size: 14px }
 }

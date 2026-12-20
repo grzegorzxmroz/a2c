@@ -210,9 +210,9 @@
   const stopFor=key=>keys.indexOf(key)
   const entries={start:0,dayform:1,compare:1,check:stopFor(8),sizes:stopFor(12),manual:stopFor(47),
     doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),
-    operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end}
+    operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end,about:end}
   const cover=$('cover'),nav=$('routeNav'),forward=$('forward'),shortcut=$('shortcut')
-  const dialogs=['waitlist','faq','about']
+  const dialogs=['waitlist','faq']
   let playing=false
   let drawn=NaN,through=0
   // The wide office is one shared stop. The laptop moves in office space,
@@ -248,11 +248,9 @@
     titles.draw(u,route.screen)
     $('waiting').hidden=!waiting
     routeVisible(x,coverLocked)
-    const href=u<66?'#relay':'#desktop'
-    if(shortcut.getAttribute('href')!==href){
-      shortcut.href=href
-      put(shortcut,u<66?'See agents at work →':'Explore a2c →')
-    }
+    if(x>=entries.relay && document.activeElement===shortcut)forward.focus({preventScroll:true})
+    shortcut.hidden=x>=entries.relay
+    if(x===0 && prior>0)titles.desk.film.reset()
     nav.style.setProperty('--progress',x/end)
     if(Number.isInteger(x)&&prior!==x)put($('spoken'),stops[x].description)
     prior=x
@@ -295,33 +293,37 @@
 
   // A modal opened on the cover always closes back onto the cover.
   // Both entry points share one form and keep the story at its current position.
-  const overlays={waitlist:$('waitlist-dialog'),faq:$('dk-panel'),about:$('film-dialog')}
+  const overlays={waitlist:$('waitlist-dialog'),faq:$('dk-panel')}
   const resolveName=name=>({film:'about',contact:'waitlist'})[name]||name
   const hash=()=>resolveName(location.hash.slice(1)||'start')
   const replace=(key,pos,under)=>history.replaceState({key,pos,under},'', '#'+key)
   function closeAll(){
-    window.hideFilm()
+    titles.desk.film.pause()
     titles.desk.hide()
     if(overlays.waitlist.open)overlays.waitlist.close()
   }
-  function show(key,autoplay){
+  function show(key){
     if(key==='waitlist')window.openWaitlist()
-    else if(key==='about')window.showFilm({autoplay})
     else if(key==='faq')titles.desk.show()
   }
   function restore(state){
     playback.pause()
     closeAll()
     const key=hash()
-    const pos=state?.pos??entries[key]??(key==='faq'||key==='about'?end:0)
+    const pos=state?.pos??entries[key]??(key==='faq'?end:0)
     controller.go(pos)
-    if(dialogs.includes(key))show(key,false)
+    if(key==='about')titles.desk.film.open()
+    else if(dialogs.includes(key))show(key)
   }
   function goLink(name){
     playback.pause()
     const key=resolveName(name)
     if(!dialogs.includes(key)&&!Object.hasOwn(entries,key))return
     const here=controller.position
+    if(key==='about' && here===end){
+      titles.desk.film.open(true)
+      return
+    }
     const under=here===end?'desktop':hash()
     replace(under,here)
     closeAll()
@@ -329,7 +331,8 @@
     history.pushState({key,pos:target,under},'', '#'+key)
     if(key==='dayform'&&here===0&&through>0)controller.next()
     else if(target!==here)controller.go(target)
-    if(dialogs.includes(key))show(key,true)
+    if(key==='about')titles.desk.film.open(true)
+    else if(dialogs.includes(key))show(key)
   }
   for(const [key,dialog] of Object.entries(overlays))dialog.addEventListener('close',()=>{
     if(!dialog.open&&hash()===key){
@@ -344,13 +347,9 @@
     goLink(link.dataset.view||link.hash.slice(1))
   })
   addEventListener('popstate',e=>restore(e.state))
-  // Entry is a one-time overlay on this document. It has no history entry.
-  // Restoring a deep link or returning home must not reopen the film.
-  if(!location.hash||location.hash==='#start'){
-    history.scrollRestoration='manual'
-    seek(0)
-    window.showFilm({opening:true,trigger:$('watch')})
-  }else restore(history.state)
+  history.scrollRestoration='manual'
+  if(!location.hash||location.hash==='#start')seek(0)
+  else restore(history.state)
   function resize(){layout();measure();measureSpread();render(controller.position)}
   addEventListener('resize',resize)
   const firstPaint=Promise.all([document.fonts.ready,route.firstRoom])

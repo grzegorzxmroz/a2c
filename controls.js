@@ -71,7 +71,6 @@
     }
     listen('resize',resize)
     listen('scroll',()=>{
-      if(document.getElementById('film-dialog')?.open)return
       if (root.clientHeight!==height) return resize()
       if (Math.abs(window.scrollY-pageY)>.5) go(window.scrollY/stride)
     })
@@ -187,7 +186,6 @@
       'input,textarea,select,[contenteditable]:not([contenteditable=false]),[data-native-scroll]'
     )
     listen('wheel',e=>{
-      if(document.getElementById('film-dialog')?.open)return
       if (native(e) || e.ctrlKey || e.metaKey || !e.deltaY || !e.cancelable ||
           Math.abs(e.deltaX)>Math.abs(e.deltaY)) return
       e.preventDefault()
@@ -244,7 +242,7 @@
 
     listen('touchstart',e=>{
       finger=wheel=null
-      if (document.getElementById('film-dialog')?.open || native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
+      if (e.target.closest?.('video') || native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
       const p=e.touches[0]
       finger={x:p.clientX,y:p.clientY,dir:0,distance:0}
     })
@@ -273,7 +271,7 @@
     listen('touchend',()=>{finger=null})
     listen('touchcancel',()=>{finger=null})
     listen('keydown',e=>{
-      if (document.querySelector("dialog[open]") || native(e) || e.altKey || e.ctrlKey || e.metaKey) return
+      if (document.querySelector("dialog[open]") || e.target.closest?.('video') || native(e) || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key===' ' && e.target.closest?.('button,a,[role=button]')) return
       const dir=e.key===' ' ? (e.shiftKey ? -1 : 1) :
         ['ArrowDown','ArrowRight','PageDown'].includes(e.key) ? 1 :
