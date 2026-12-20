@@ -7,7 +7,7 @@
   --accent: #2f3e5b;
 }
 
-#cover, #stage .ink, #stage #manual { color: var(--ink) }
+#cover, #stage .ink, #stage #manual, #watch span { color: var(--ink) }
 /* Fade the deck's cream into the top edge of the warm drawing. Keep
    this layer tied to the headline, as the first office fills the canvas. */
 #cover::after {
@@ -22,15 +22,17 @@
 .openingNav .brand { filter: none }
 #promise h1 em, #stage #manual em, #agents .byline { color: var(--ink) }
 #today .byline { color: var(--accent) }
-.openingNav .talk, #routeNav.running #playback {
+.openingNav .talk, #watch svg, #routeNav.running #playback {
   color: var(--cream);
   background-color: var(--ink);
 }
-.openingNav .talk:hover,
+.openingNav .talk:hover, #watch:is(:hover, :focus-visible) svg,
 #routeNav.running #playback:hover { background-color: var(--accent) }
+#watch svg { box-shadow: 0 3px 14px #0f214432, 0 1px 3px #0f21441a }
 #cover a:focus-visible, #routeNav :focus-visible,
 #waitlist-dialog :focus-visible { outline-color: var(--ink) }
 #cover .roomLink:focus-visible { outline-offset: -3px }
+#watch:focus-visible { outline-color: var(--cream); box-shadow: 0 0 0 7px var(--ink) }
 
 #routeNav, #waiting {
   color: var(--ink);

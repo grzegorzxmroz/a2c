@@ -2,7 +2,7 @@
 // Each cue lists travel time, then time on the actual result, in milliseconds.
 window.makePlayback=function({controller,keys,limit,change}){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  const button=document.getElementById('playback')
+  const button=document.getElementById('playback'),start=document.getElementById('watch')
   const play=button.innerHTML
   const pauseIcon='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><path d="M8 6v8m4-8v8" stroke-width="2.2"/></svg>'
   const timing={
@@ -22,6 +22,8 @@ window.makePlayback=function({controller,keys,limit,change}){
     96:[324,189],98:[608,90],99:[427,855],100:[403,549],
     101:[553,549],104:[838,0]
   }
+  const total=keys.slice(1).reduce((sum,key)=>sum+timing[key][0]+timing[key][1],0)
+  start.title='Play story · '+Math.round(total/1000)+' seconds'
   let active=false, frame=0, last=0, previous=0
   let step=0, elapsed=0, origin=0, duration=0
   function cue(u){
@@ -36,6 +38,9 @@ window.makePlayback=function({controller,keys,limit,change}){
     button.innerHTML=active?pauseIcon:play
     button.title=active?'Pause story':'Play story'
     button.setAttribute('aria-label',button.title)
+    start.setAttribute('aria-label',button.title)
+    start.classList.toggle('is-playing',active)
+    start.querySelector('span').textContent=button.title
   }
   function pause(){
     if(!active)return
@@ -82,6 +87,7 @@ window.makePlayback=function({controller,keys,limit,change}){
     if(!step||previous!==x)cue(x)
     previous=x
     toggle(true)
+    if(document.activeElement===start)button.focus({preventScroll:true})
     last=performance.now()
     frame=requestAnimationFrame(tick)
   }
@@ -90,6 +96,7 @@ window.makePlayback=function({controller,keys,limit,change}){
     step=0
   }
   function switchState(){active?pause():run()}
+  start.onclick=run
   button.onclick=switchState
   addEventListener('pagehide',pause)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
