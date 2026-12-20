@@ -10,6 +10,13 @@
   place-items: center;
 }
 #desktop #film-minimize:hover { background: var(--dk-hair) }
+#desktop #stock-back, #desktop #stock-toggle {
+  height:100%; padding:0 .6em; white-space:nowrap; font-size:inherit;
+}
+#desktop #stock-back { margin-left:-.6em }
+#desktop #stock-toggle { margin-left:auto; color:var(--dk-muted) }
+#desktop :is(#stock-back,#stock-toggle):hover { background:var(--dk-hair); color:var(--dk-cream) }
+#stock-replay { position:absolute; inset:0; width:100%; height:100%; display:block }
 #desktop #desk-film :is(button,video):focus-visible {
   outline: 2px solid var(--dk-cream);
   outline-offset: -3px;

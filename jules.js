@@ -119,6 +119,28 @@ window.operationsScene=(stops,ctx)=>{
       logoY:f.py+box.y*f.zoom+22*f.zoom/glassHeight,logoW:46*unit}
   }
   const screen=makeScreen(ctx,assets)
+  // Reuse the two production windows, their selection and the report scroll.
+  // The desk player has its own canvas so the story camera never moves.
+  window.artStage.stockReplay=ready.then(()=>canvas=>{
+    const c=canvas.getContext('2d',{alpha:false})
+    const paint=makeScreen(c,assets)
+    return seconds=>{
+      const pan=smooth(seconds,2.85,4.2)
+      // Frame the four lines of the launch calculation between the
+      // timestamp above and the source footer below, even on a phone.
+      const zoom=smooth(seconds,5.65,6.7)
+      const width=mix(688,428,zoom)
+      const x=mix(196,900,pan)+25*zoom
+      const y=mix(95,140,pan)+238*zoom
+      const t=seconds<2.8?8.06+seconds*.34:
+        seconds<4.2?9.012+(seconds-2.8)*1.5:min(14,11.112+(seconds-4.2)*1.16)
+      c.save()
+      c.scale(canvas.width/width,canvas.width/width)
+      c.translate(-x,-y)
+      paint(t,'',false)
+      c.restore()
+    }
+  })
   function glass(t,f,w,h){
     if(!loaded)return
     const zoom=f.zoom

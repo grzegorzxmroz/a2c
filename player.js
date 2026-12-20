@@ -7,11 +7,14 @@ window.mountFilm = (host,title) => {
   panel.innerHTML = `
     <header>
       <h2 id="desk-film-title">${title('movie','About a2c')}</h2>
+      <button id="stock-back" type="button" hidden>← About a2c</button>
+      <button id="stock-toggle" type="button" hidden>Pause</button>
       <button type="button" id="film-minimize" aria-label="Minimize About a2c">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </header>
     <div class="film-frame">
+      <canvas id="stock-replay" width="1280" height="720" hidden role="img" aria-label="Cobalt, purchase order 1842. Of 1,200 pairs that passed inspection, 850 are reserved. 350 remain for launch, 222 in Reno and 128 in Columbus."></canvas>
       <video playsinline controls preload="none" tabindex="0" aria-labelledby="desk-film-title" hidden>
         <track kind="subtitles" srclang="en" label="English">
       </video>
@@ -25,14 +28,72 @@ window.mountFilm = (host,title) => {
   const thumb = host.querySelector('[data-view="about"]')
   const video = panel.querySelector('video')
   const start = panel.querySelector('#film-start')
-  const pause = () => video.pause()
+  const stock=panel.querySelector('#stock-replay')
+  const back=panel.querySelector('#stock-back')
+  const toggle=panel.querySelector('#stock-toggle')
+  const heading=panel.querySelector('h2')
+  const duration=6.7
+  let paint,frame=0,elapsed=0,started=0
+  function pause(){
+    video.pause()
+    cancelAnimationFrame(frame)
+    frame=0
+    toggle.textContent=elapsed>=duration?'Replay':'Resume'
+  }
+  function tick(now){
+    elapsed=Math.min(duration,Math.max(0,(now-started)/1000))
+    paint(elapsed)
+    if(elapsed<duration)frame=requestAnimationFrame(tick)
+    else pause()
+  }
+  function resume(){
+    if(!paint||stock.hidden||frame)return
+    if(elapsed>=duration)elapsed=0
+    toggle.textContent='Pause'
+    started=performance.now()-elapsed*1000
+    tick(started)
+  }
+  function exitStock(){
+    if(stock.hidden)return
+    pause()
+    stock.hidden=back.hidden=toggle.hidden=true
+    heading.hidden=false
+    video.hidden=!video.hasAttribute('src')
+    start.hidden=!video.hidden
+  }
+  async function playStock(){
+    pause()
+    open()
+    heading.hidden=video.hidden=start.hidden=true
+    stock.hidden=back.hidden=toggle.hidden=false
+    back.focus({preventScroll:true})
+    elapsed=0
+    toggle.disabled=true
+    toggle.textContent='Loading…'
+    const setup=await window.artStage.stockReplay
+    if(stock.hidden)return
+    paint??=setup(stock)
+    toggle.disabled=false
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||panel.hidden||host.inert){
+      elapsed=duration
+      paint(duration)
+      pause()
+    }else resume()
+  }
+  back.onclick=()=>{
+    exitStock()
+    const target=start.hidden?video:start
+    target.focus({preventScroll:true})
+  }
+  toggle.onclick=()=>frame?pause():resume()
   function open(focus=false){
     panel.hidden = false
     thumb.hidden = true
     host.classList.add('film-open')
-    if(focus)(start.hidden ? video : start).focus({preventScroll:true})
+    if(focus)(!stock.hidden?back:start.hidden?video:start).focus({preventScroll:true})
   }
   function reset(){
+    exitStock()
     pause()
     if(video.hasAttribute('src')){
       video.removeAttribute('src')
@@ -51,6 +112,7 @@ window.mountFilm = (host,title) => {
     thumb.focus({preventScroll:true})
   }
   function playAt(seconds){
+    exitStock()
     open()
     video.hidden = false
     start.hidden = true
@@ -72,5 +134,5 @@ window.mountFilm = (host,title) => {
   start.onclick = () => playAt(0)
   addEventListener('pagehide',pause)
   open()
-  return {open,pause,reset,playAt}
+  return {open,pause,reset,playAt,playStock}
 }
