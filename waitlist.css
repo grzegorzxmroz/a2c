@@ -170,11 +170,3 @@ dialog{overscroll-behavior:contain}
   #film-dialog header{padding-left:12px}
   #film-dialog .listen:not([hidden]){font-size:13px;gap:4px;padding-inline:10px;margin-right:0}
 }
-
-#waitlist-dialog .recording{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:48px;margin-top:24px;padding:12px 23px;
-  background:var(--ink);color:var(--paper);font-weight:530;letter-spacing:-.02em;
-  border-radius:30px;text-decoration:none
-}
-#waitlist-dialog .recording:hover{background:var(--accent)}

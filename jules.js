@@ -336,7 +336,10 @@ function makeScreen(c,imgs){
     wash.addColorStop(.51,'rgba(249,231,209,.006)')
     wash.addColorStop(1,'rgba(90,65,41,.064)')
     c.fillStyle=wash;c.fillRect(0,0,W,H)
-    fade(.43,()=>c.drawImage(paper,0,0,W,H))
+    // The glass becomes the desktop as the agent windows fold into the rail.
+    const arrival=smooth(exit,.18,.98)
+    fade(arrival,()=>rect(0,0,W,H,0,'#0F2144'))
+    fade(mix(.43,.18,arrival),()=>c.drawImage(paper,0,0,W,H))
     c.lineWidth=14;c.strokeStyle='#170f0b52';c.strokeRect(0,0,W,H)
   }
 }

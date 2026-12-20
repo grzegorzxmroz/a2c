@@ -1,0 +1,85 @@
+/* Keep the warm paper continuous through the first camera move. Only the
+   ink and controls change. The screens in the drawing have their own UI. */
+#cover, #stage .ink, #routeNav, #waiting,
+#film-dialog, #waitlist-dialog {
+  --ink: #0f2144;
+  --cream: #f4f0e8;
+  --accent: #2f3e5b;
+}
+
+#cover, #stage .ink, #stage #manual, #watch span { color: var(--ink) }
+/* Fade the deck's cream into the top edge of the warm drawing. Keep
+   this layer tied to the headline, including the first reverse scroll. */
+#cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 68%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(var(--cream) 0% 40%, transparent);
+  opacity: var(--fade);
+}
+#cover .openingNav .brand { filter: none }
+#promise h1 em, #stage #manual em, #agents .byline { color: var(--ink) }
+#today .byline, #cover .compare { color: var(--accent) }
+#cover a.compare:hover { color: var(--ink) }
+#cover .talk, #watch svg, #routeNav.running #playback {
+  color: var(--cream);
+  background-color: var(--ink);
+}
+#cover .talk:hover, #watch:is(:hover, :focus-visible) svg,
+#routeNav.running #playback:hover { background-color: var(--accent) }
+#watch svg { box-shadow: 0 3px 14px #0f214432, 0 1px 3px #0f21441a }
+#cover a:focus-visible, #routeNav :focus-visible,
+#waitlist-dialog :focus-visible { outline-color: var(--ink) }
+#cover .roomLink:focus-visible { outline-offset: -3px }
+#watch:focus-visible { outline-color: var(--cream); box-shadow: 0 0 0 7px var(--ink) }
+
+#routeNav, #waiting {
+  color: var(--ink);
+  background-color: #f4f0e8f7;
+  border-color: #0f214432;
+  box-shadow: 0 2px 9px #0f214414;
+}
+#routeNav :is(button, a):hover { color: var(--ink); background-color: #0f214413 }
+
+/* The movie keeps its native controls and subtitles. */
+#film-dialog {
+  color: var(--cream);
+  background-color: var(--ink);
+  border-color: #f4f0e840;
+  box-shadow: 0 28px 80px -16px #0816339e;
+}
+#film-dialog::backdrop { background: #07142da8 }
+#film-dialog .dismiss:is(:hover, :active) { background-color: var(--accent) }
+#film-dialog .listen:not([hidden]) { color: var(--ink); background-color: var(--cream) }
+#film-dialog .listen:not([hidden]):hover { background-color: white }
+#film-dialog video:fullscreen { background-color: var(--ink) }
+#film-dialog :is(video, button):focus-visible {
+  outline-color: var(--cream);
+  box-shadow: inset 0 0 0 5px var(--ink);
+}
+#film-dialog .listen:focus-visible { box-shadow: none }
+
+/* Shared signup dialog on the two ends of the story. */
+#waitlist-dialog {
+  --paper: var(--cream);
+  color: var(--ink);
+  background-color: var(--cream);
+  border-color: #0f214426;
+  box-shadow: 0 16px 70px #08163344;
+}
+#waitlist-dialog::backdrop { background: #07142d80 }
+#waitlist-dialog em { color: var(--ink) }
+#waitlist-dialog p { color: var(--accent) }
+#waitlist-dialog [data-close]:hover { background-color: #0f214413 }
+#waitlist-dialog #wl-email { background-color: #fffdf9 }
+#wl-email:not([aria-invalid=true]) { border-color: #778092 }
+#wl-email::placeholder { color: #59647a; opacity: 1 }
+#waitlist-dialog button[type=submit] {
+  color: var(--cream);
+  background-color: var(--ink);
+}
+#waitlist-dialog button[type=submit]:hover {
+  background-color: var(--accent);
+}
