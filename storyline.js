@@ -170,7 +170,7 @@
     }
     if(u>=3)pointer.style.opacity=1
   }
-  // Keys are positions in the original illustration, timed by play.js.
+  // Both manual steps and Play story use the original illustration keys.
   const source=Array.from({length:48},()=>({}))
   const route=window.mountPassage(source)
   if(source.length!==101||source[68].id!=='team')throw Error('Office illustration has changed')
@@ -198,10 +198,12 @@
   ]
   const stops=keys.map((key,i)=>{
     const [id,description]=captions[i]||[source[key]?.id,source[key]?.description]
-    if(key===55)return {id:'doors',description:'Now see how it should work.'}
-    if(key===101)return {id:'outcome',description:'You prompt. AI does the work.'}
-    if(key===104)return {id:'desktop',description:'About a2c. Join the waitlist. What would you like to hand off to agents?'}
-    return {id,description}
+    if(key===101)return {id:'outcome',description:'You prompt. AI does the work.',walk:true,duration:490,fastDuration:240}
+    if(key===104)return {id:'desktop',description:'About a2c. Join the waitlist. What would you like to hand off to agents?',walk:true,duration:970,fastDuration:440}
+    const moving=[0,1,7,8,86,88].includes(key)||(key>=47&&key<=71)
+    const duration=moving?([0,1,7,47,71].includes(key)?645:key===8?735:430):1120
+    const caption=key===55?{id:'doors',description:'Now see how it should work.'}:{id,description}
+    return {...caption,duration,walk:moving,fastDuration:Math.round(duration*.47)}
   })
   const end=keys.length-1
   const stopFor=key=>keys.indexOf(key)
@@ -280,14 +282,15 @@
   }
   layout();measure();measureSpread()
   $('cover').after($('waiting'))
-  const controller=window.makePlayhead({stops,render})
+  const controller=window.makeScroll({
+    stops,render,goLink,onInput:()=>playback.stop(),toggle:()=>playback.toggle()
+  })
   const playback=window.makePlayback({controller,keys,limit:()=>through,change(active){
     playing=active
     nav.classList.toggle('running',active)
     routeVisible(controller.position)
   }})
   function seek(x){playback.stop();controller.go(x)}
-  window.bindStoryInput({controller,playback,goLink,end})
 
   // Get a demo pauses at the current frame. The same form lands on the desktop.
   const signup=$('waitlist-dialog')
@@ -312,6 +315,7 @@
     if(key!=='waitlist'&&!Object.hasOwn(entries,key))return
     if(key==='waitlist')playback.pause()
     else playback.stop()
+    controller.freeze()
     const here=controller.position
     if(key==='about' && here===end){
       titles.desk.film.open(true)
@@ -322,7 +326,8 @@
     closeAll()
     const target=key==='waitlist'?here:entries[key]
     history.pushState({key,pos:target,under},'', '#'+key)
-    if(target!==here)controller.go(target)
+    if(key==='dayform'&&here===0)controller.next()
+    else if(target!==here)controller.go(target)
     if(key==='about')titles.desk.film.open(true)
     else if(key==='waitlist')window.openWaitlist()
   }
@@ -336,9 +341,7 @@
     const link=e.target.closest('a[href^="#"],[data-view]')
     if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
     e.preventDefault()
-    if(link.id==='today'){playback.start();return}
     goLink(link.dataset.view||link.hash.slice(1))
-    if(link.id==='agents')playback.start()
   })
   addEventListener('popstate',e=>restore(e.state))
   history.scrollRestoration='manual'

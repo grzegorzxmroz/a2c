@@ -1,4 +1,4 @@
-// The first downward gesture and Play story share one playback clock.
+// Play story is opt-in. The next manual step resumes at the last painted frame.
 // Each cue lists travel time, then time on the actual result, in milliseconds.
 window.makePlayback=function({controller,keys,limit,change}){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -24,7 +24,7 @@ window.makePlayback=function({controller,keys,limit,change}){
   }
   const total=keys.slice(1).reduce((sum,key)=>sum+timing[key][0]+timing[key][1],0)
   start.title='Play story · '+Math.round(total/1000)+' seconds'
-  let started=false, active=false, frame=0, last=0, previous=0
+  let active=false, frame=0, last=0, previous=0
   let step=0, elapsed=0, origin=0, duration=0
   function cue(u){
     step=Math.floor(u)+1
@@ -64,7 +64,7 @@ window.makePlayback=function({controller,keys,limit,change}){
       const k=reduced.matches?Number(t===1):walk?travel:(.45*t+.55*t*t*(3-2*t))
       const x=t===1?step:origin+(step-origin)*k
       const focusNext=step===keys.length-1&&document.activeElement===button
-      if(x!==previous){controller.go(x);previous=x}
+      if(x!==previous){controller.present(x);previous=x}
       if(elapsed>=duration+timing[keys[step]][1]){
         if(step===keys.length-1){
           pause()
@@ -83,8 +83,8 @@ window.makePlayback=function({controller,keys,limit,change}){
     if(active)return
     const x=controller.position
     if(x>=keys.length-1)return
+    controller.freeze()
     if(!step||previous!==x)cue(x)
-    started=true
     previous=x
     toggle(true)
     if(document.activeElement===start)button.focus({preventScroll:true})
@@ -92,7 +92,6 @@ window.makePlayback=function({controller,keys,limit,change}){
     frame=requestAnimationFrame(tick)
   }
   function stop(){
-    started=false
     pause()
     step=0
   }
@@ -101,5 +100,5 @@ window.makePlayback=function({controller,keys,limit,change}){
   button.onclick=switchState
   addEventListener('pagehide',pause)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-  return {pause,stop,start:run,toggle:switchState,get started(){return started||controller.position>0}}
+  return {pause,stop,start:run,toggle:switchState}
 }
