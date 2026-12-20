@@ -71,6 +71,7 @@
     }
     listen('resize',resize)
     listen('scroll',()=>{
+      if(document.getElementById('film-dialog')?.open)return
       if (root.clientHeight!==height) return resize()
       if (Math.abs(window.scrollY-pageY)>.5) go(window.scrollY/stride)
     })
@@ -186,6 +187,7 @@
       'input,textarea,select,[contenteditable]:not([contenteditable=false]),[data-native-scroll]'
     )
     listen('wheel',e=>{
+      if(document.getElementById('film-dialog')?.open)return
       if (native(e) || e.ctrlKey || e.metaKey || !e.deltaY || !e.cancelable ||
           Math.abs(e.deltaX)>Math.abs(e.deltaY)) return
       e.preventDefault()
@@ -242,7 +244,7 @@
 
     listen('touchstart',e=>{
       finger=wheel=null
-      if (native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
+      if (document.getElementById('film-dialog')?.open || native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
       const p=e.touches[0]
       finger={x:p.clientX,y:p.clientY,dir:0,distance:0}
     })

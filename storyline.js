@@ -344,7 +344,13 @@
     goLink(link.dataset.view||link.hash.slice(1))
   })
   addEventListener('popstate',e=>restore(e.state))
-  if(location.hash)restore(history.state)
+  // Entry is a one-time overlay on this document. It has no history entry.
+  // Restoring a deep link or returning home must not reopen the film.
+  if(!location.hash||location.hash==='#start'){
+    history.scrollRestoration='manual'
+    seek(0)
+    window.showFilm({opening:true,trigger:$('watch')})
+  }else restore(history.state)
   function resize(){layout();measure();measureSpread();render(controller.position)}
   addEventListener('resize',resize)
   const firstPaint=Promise.all([document.fonts.ready,route.firstRoom])
