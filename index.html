@@ -320,12 +320,12 @@
   </button>
   <div data-entry>
     <h2 id="wl-title">Join the <em>waitlist</em></h2>
-    <p id="wl-info">Signups are temporarily unavailable. Please try again later.</p>
-    <form method="dialog" novalidate inert>
+    <p id="wl-info">We’ll email you when a demo spot opens up.</p>
+    <form method="dialog" novalidate data-endpoint="https://waitlist-production-473f1fa6.up.railway.app/api/waitlist">
       <label for="wl-email">Work email</label>
-      <input disabled id="wl-email" name="email" type="email" placeholder="you@company.com" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="wl-error">
+      <input id="wl-email" name="email" type="email" placeholder="you@company.com" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="wl-error">
       <p role="alert" id="wl-error"></p>
-      <button type="submit" disabled style="cursor:default">Join the waitlist</button>
+      <button type="submit">Join the waitlist</button>
     </form>
   </div>
   <div data-success hidden role="status" tabindex="-1">
