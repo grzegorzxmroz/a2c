@@ -1,44 +1,7 @@
-/* The FAQ stays minimized while the visitor can watch the film or sign up. */
-#desktop.film-open .dk-space {
-  grid-template-columns: min(11vw,170px) min(39vw,680px) min(38vw,94vh,880px);
-  grid-template-rows: auto;
-  gap: min(3vw,60px);
-  place-content: center;
-}
-#desktop.film-open .dk-rail {
-  position: static;
-  grid-area: 1/1;
-  display: block;
-  width: 100%;
-  margin: 0;
-}
-#desktop.film-open .dk-center {
-  grid-area: 1/2;
-  width: 100%;
-  gap: min(4vh,36px);
-  margin: 0;
-}
-#desktop.film-open #dk-question { font-size: min(4.15vw,8vh,76px) }
 #desk-film {
-  grid-area: 1/3;
-  position: relative;
-  z-index: 4;
-  width: 100%;
-  overflow: hidden;
-  border-radius: clamp(10px,1vw,17px);
-  background: var(--dk-chrome);
-  box-shadow: 0 0 0 1px var(--dk-hair), 0 24px 60px -22px #06112db3;
-  opacity: var(--page);
-  translate: 0 calc(16px - 16px * var(--page));
-}
-#desk-film header {
-  display: flex;
-  padding-left: 1.1em;
-  align-items: center;
-  justify-content: space-between;
-  height: clamp(38px, 5vh, 52px);
-  font-size: clamp(14px,1.08vw,19px);
-  font-weight: 510;
+  width: var(--dk-film);
+  opacity: var(--film);
+  transform: translateY(calc(15px - 15px * var(--film))) scale(calc(.975 + .025 * var(--film)));
 }
 #desktop #film-minimize {
   height: 100%;
@@ -95,27 +58,4 @@
   border-radius: 5px;
   font-size: clamp(12px,1vw,16px);
   padding: .16em .5em;
-}
-@media (max-aspect-ratio: 9/10), (max-width:740px) and (orientation:portrait) {
-  #desktop.film-open .dk-space {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    gap: min(5vh,52px);
-  }
-  #desktop.film-open .dk-center { grid-area: 1/1; gap: min(2.8vh,26px) }
-  #desktop.film-open #dk-question { font-size: min(10vw,6.3vh,64px) }
-  #desk-film { grid-area: 2/1; width: min(89vw,51vh,580px) }
-  #desktop.film-open .dk-rail { grid-area: 3/1; width: min(27vw,13.2vh,134px) }
-  #desktop.film-open .dk-thumb { gap: 5px }
-  #desk-film video:not(:fullscreen)::cue { font-size: clamp(12px,3.8vw,16px) }
-}
-@media (max-height:520px) and (orientation:portrait) {
-  #desktop.film-open .dk-space { gap: 3.2vh }
-  #desktop.film-open .dk-thumb .dk-paper { display:none }
-  #desktop.film-open .dk-thumb .dk-badge { position:static }
-  #desktop.film-open .dk-thumb { display:flex;align-items:center;justify-content:center;min-height:38px;gap:8px }
-}
-@media (max-height:460px) and (orientation:landscape) {
-  #desk-film header { height: 32px; font-size: 13px }
-  #desktop.film-open #join { min-height: 38px; padding: .65em 1.1em; font-size: 14px }
 }

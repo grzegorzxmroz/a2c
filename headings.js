@@ -39,7 +39,7 @@ window.officeTitles=function(day,relay,stops,replay){
     // the cleared glass only after his windows have folded away.
     const onGlass=t>=.64
     const reveal=onGlass?ramp(t,.64,.98):1-ramp(t,.39,.64)
-    show(outcome,second?reveal*(1-ramp(t,3.04,3.27)):0)
+    show(outcome,second?reveal*(1-ramp(t,2.52,2.98)):0)
     veil.classList.toggle('side',!tall)
     veil.classList.toggle('zoom',tall)
     veil.style.opacity=light*(1-ramp(t,.41,.8))
@@ -48,7 +48,7 @@ window.officeTitles=function(day,relay,stops,replay){
     const originX=innerWidth*(tall?.5:.026),originY=innerHeight*(tall?.087:.46)
     const size=tall?Math.min(innerWidth*.09,innerHeight*.04):Math.min(innerWidth*.033,innerHeight*.057)
     const targetX=screen?.x??originX
-    const targetY=(screen?.y??originY)-(phone?.20*innerHeight*ramp(t,2.25,3.1):0)
+    const targetY=screen?.y??originY
     const letter=Math.min((screen?.width??0)*.097,(phone?.114:.088)*innerWidth,.14*innerHeight)
     outcome.style.left=originX+(targetX-originX)*arrival+'px'
     outcome.style.top=originY+(targetY-originY)*arrival+'px'
@@ -77,11 +77,12 @@ window.officeTitles=function(day,relay,stops,replay){
     desktop.style.visibility=openingDesk>0?'visible':'hidden'
     desktop.style.opacity=openingDesk
     desktop.style.setProperty('--arrive',openingDesk)
-    // The last push draws
-    // them the remaining few pixels into the interactive arrangement.
-    desktop.style.setProperty('--cards',.94*ramp(t,2.32,3.04)+.06*ramp(t,3.04,3.95))
-    desktop.style.setProperty('--page',ramp(t,3.27,3.86))
-    desk.draw(t===4)
+    // The app shell follows the logo. The windows settle as the last words leave the glass.
+    desktop.style.setProperty('--shell',ramp(t,2.38,3.18))
+    desktop.style.setProperty('--chat',ramp(t,2.72,3.51))
+    desktop.style.setProperty('--film',ramp(t,2.88,3.69))
+    desktop.style.setProperty('--signup',ramp(t,3.01,3.91))
+    desk.draw(t===4,openingDesk>0)
   }
   return {layout,draw,desk,ready:desk.ready}
 }

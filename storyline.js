@@ -200,8 +200,8 @@
   const stops=keys.map((key,i)=>{
     const [id,description]=captions[i]||[source[key]?.id,source[key]?.description]
     if(key===101)return {id:'outcome',description:'You prompt. AI does the work.',walk:true,duration:490,fastDuration:240}
-    // Travel through the two miniatures straight to the live CTA in one movement.
-    if(key===104)return {id:'desktop',description:'What would you like to hand off to agents?',walk:true,duration:815,fastDuration:390}
+    // Keep the last move on the glass until the workspace is ready for input.
+    if(key===104)return {id:'desktop',description:'About a2c. Join the waitlist. What would you like to hand off to agents?',walk:true,duration:970,fastDuration:440}
     const moving=[0,1,7,8,86,88].includes(key)||(key>=47&&key<=71)
     const duration=moving?([0,1,7,47,71].includes(key)?645:key===8?735:430):1120
     return {id,description,duration,walk:moving,fastDuration:Math.round(duration*.47)}
@@ -212,7 +212,6 @@
     doors:stopFor(55),relay:stopFor(68),team:stopFor(68),marketing:stopFor(71),mira:stopFor(71),drafts:stopFor(83),
     operations:stopFor(88),jules:stopFor(88),result:stopFor(99),memory:stopFor(100),outcome:stopFor(101),desktop:end,about:end}
   const cover=$('cover'),nav=$('routeNav'),forward=$('forward'),shortcut=$('shortcut')
-  const dialogs=['waitlist','faq']
   let playing=false
   let drawn=NaN,through=0
   // The wide office is one shared stop. The laptop moves in office space,
@@ -293,32 +292,27 @@
 
   // A modal opened on the cover always closes back onto the cover.
   // Both entry points share one form and keep the story at its current position.
-  const overlays={waitlist:$('waitlist-dialog'),faq:$('dk-panel')}
+  const signup=$('waitlist-dialog')
   const resolveName=name=>({film:'about',contact:'waitlist'})[name]||name
   const hash=()=>resolveName(location.hash.slice(1)||'start')
   const replace=(key,pos,under)=>history.replaceState({key,pos,under},'', '#'+key)
   function closeAll(){
     titles.desk.film.pause()
-    titles.desk.hide()
-    if(overlays.waitlist.open)overlays.waitlist.close()
-  }
-  function show(key){
-    if(key==='waitlist')window.openWaitlist()
-    else if(key==='faq')titles.desk.show()
+    if(signup.open)signup.close()
   }
   function restore(state){
     playback.pause()
     closeAll()
     const key=hash()
-    const pos=state?.pos??entries[key]??(key==='faq'?end:0)
+    const pos=state?.pos??entries[key]??0
     controller.go(pos)
     if(key==='about')titles.desk.film.open()
-    else if(dialogs.includes(key))show(key)
+    else if(key==='waitlist')window.openWaitlist()
   }
   function goLink(name){
     playback.pause()
     const key=resolveName(name)
-    if(!dialogs.includes(key)&&!Object.hasOwn(entries,key))return
+    if(key!=='waitlist'&&!Object.hasOwn(entries,key))return
     const here=controller.position
     if(key==='about' && here===end){
       titles.desk.film.open(true)
@@ -327,15 +321,15 @@
     const under=here===end?'desktop':hash()
     replace(under,here)
     closeAll()
-    const target=key==='waitlist'?here:dialogs.includes(key)?end:entries[key]
+    const target=key==='waitlist'?here:entries[key]
     history.pushState({key,pos:target,under},'', '#'+key)
     if(key==='dayform'&&here===0&&through>0)controller.next()
     else if(target!==here)controller.go(target)
     if(key==='about')titles.desk.film.open(true)
-    else if(dialogs.includes(key))show(key)
+    else if(key==='waitlist')window.openWaitlist()
   }
-  for(const [key,dialog] of Object.entries(overlays))dialog.addEventListener('close',()=>{
-    if(!dialog.open&&hash()===key){
+  signup.addEventListener('close',()=>{
+    if(!signup.open&&hash()==='waitlist'){
       const pos=controller.position
       replace(history.state?.under||(pos===end?'desktop':'start'),pos)
     }

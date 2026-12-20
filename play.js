@@ -67,7 +67,10 @@ window.makePlayback=function({controller,keys,limit,change}){
       if(elapsed>=duration+timing[keys[step]][1]){
         if(step===keys.length-1){
           pause()
-          if(focusNext)document.getElementById('join').focus({preventScroll:true})
+          if(focusNext){
+            const target=document.querySelector('#desk-film:not([hidden]) :is(#film-start,video):not([hidden]), #desktop [data-view="about"]:not([hidden])')
+            target?.focus({preventScroll:true})
+          }
           return
         }
         cue(step)

@@ -186,7 +186,7 @@
       'input,textarea,select,[contenteditable]:not([contenteditable=false]),[data-native-scroll]'
     )
     listen('wheel',e=>{
-      if (native(e) || e.ctrlKey || e.metaKey || !e.deltaY || !e.cancelable ||
+      if (document.fullscreenElement || native(e) || e.ctrlKey || e.metaKey || !e.deltaY || !e.cancelable ||
           Math.abs(e.deltaX)>Math.abs(e.deltaY)) return
       e.preventDefault()
       const dir=Math.sign(e.deltaY)
@@ -242,15 +242,20 @@
 
     listen('touchstart',e=>{
       finger=wheel=null
-      if (e.target.closest?.('video') || native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
+      // Mobile Chrome may assign touches beside the frame to the video. Keep
+      // vertical moves on the story, and horizontal scrubbing in the player.
+      if (document.fullscreenElement || native(e) || e.touches.length!==1 || window.visualViewport?.scale>1.01) return
       const p=e.touches[0]
-      finger={x:p.clientX,y:p.clientY,dir:0,distance:0}
+      finger={x:p.clientX,y:p.clientY,dir:0,distance:0,media:!!e.target.closest?.('video')}
     })
     listen('touchmove',e=>{
       if (!finger || e.touches.length!==1 || !e.cancelable) return
       const p=e.touches[0]
       const dy=finger.y-p.clientY
-      if (!finger.dir && Math.abs(p.clientX-finger.x)>Math.abs(dy)) return
+      if (!finger.dir && Math.abs(p.clientX-finger.x)>Math.abs(dy)) {
+        if(finger.media)finger=null
+        return
+      }
       e.preventDefault()
       const dir=Math.sign(dy)
       if (dir===finger.dir) {

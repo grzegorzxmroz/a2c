@@ -1,87 +1,46 @@
-/* The sentence moves from paper to Jules's screen. Keep the existing
-   scroll-driven fade and reserve lime for the agent on the dark glass. */
+/* The closing line and the app share the same ink, including the painted monitor. */
 #stage #outcome {
-  --ink: #0F2144;
-  --accent: #0F2144;
-  color: color-mix(in srgb, #F4F0E8 var(--lit, 0%), var(--ink, #0F2144));
+  --ink:#0F2144;
+  --accent:#0F2144;
+  color:color-mix(in srgb,#F4F0E8 var(--lit,0%),var(--ink));
 }
 #stage #outcome em {
-  color: color-mix(in srgb, #E6FF4F var(--lit, 0%), var(--accent, #0F2144));
+  color:color-mix(in srgb,#E6FF4F var(--lit,0%),var(--accent));
 }
-
-/* Preserve the camera registration, the drawn grain and the two existing
-   typefaces. DeskGeist is the local Geist variable font. */
 #stage #desktop {
   --dk-surface: #0F2144;
   --dk-cream: #F4F0E8;
-  --dk-muted: #ABAEB4;
-  --dk-chrome: #1F2F4F;
-  --dk-hair: #2F3E5B;
-  --dk-letter: var(--dk-surface);
-  --dk-ring: var(--dk-cream);
-  color: var(--dk-cream);
+  --dk-muted: #c4c9d2;
+  --dk-chrome: #273858;
+  --dk-hair: #495978;
+  --dk-well: #122443;
+  --dk-window: #1d2f51;
+  --dk-focus: #304161;
+  --dk-shadow: 0 0 0 1px var(--dk-hair), inset 0 1px 0 #f4f0e811, 0 22px 56px -15px #04102a99, 0 7px 15px -6px #04102a77;
   background: var(--dk-surface);
-  font-family: DeskGeist, "Helvetica Neue", Arial, sans-serif;
-}
-#desktop .dk-grain { opacity: .18 }
-#desktop .dk-bar {
-  background: var(--dk-surface);
-  border-color: var(--dk-hair);
-}
-#desktop #dk-question {
-  font-family: Instrument, Georgia, serif;
   color: var(--dk-cream);
 }
-#desktop #join {
-  background: var(--dk-cream);
-  color: var(--dk-surface);
-  box-shadow: inset 0 0 0 1px var(--dk-cream);
-  transition: background .16s, color .16s;
+#desktop .dk-grain { opacity:.18; mix-blend-mode:soft-light }
+#desktop .dk-bar { background-color: #132648; border-color: #ffffff19 }
+#desktop .dk-bar button { color:var(--dk-muted) }
+#desktop .dk-bar button:hover { color:var(--dk-cream) }
+#desktop .dk-window, #desktop #desk-chat { background:var(--dk-window);box-shadow:var(--dk-shadow) }
+#desktop .dk-window header { background:var(--dk-chrome); border-bottom:1px solid #ffffff0f }
+#desktop .dk-window:focus-within header { background:var(--dk-focus) }
+#desktop .window-dots i { background:#8b96a8 }
+#desktop .dk-window h2 svg { color:var(--dk-muted) }
+#desktop #desk-chat { background:var(--dk-chrome) }
+#desktop .dk-assistant { background:#e6ff4f }
+#desktop #desk-task, #desktop #wl-email {
+  color:var(--dk-cream);
+  background:var(--dk-well);
+  border:1px solid var(--dk-hair);
+  outline:none;
 }
-#desktop #join:is(:hover, :focus-visible) {
-  color: var(--dk-cream);
-  background: var(--dk-surface);
-}
-
-/* The two small windows share the FAQ window's title bar and paper. */
-#desktop [data-key="faq"], #desktop [data-key="about"] {
-  --dk-icon: var(--dk-cream);
-  --dk-symbol: var(--dk-surface);
-}
-#desktop .dk-thumb .dk-badge {
-  box-shadow: 0 0 0 1.5px var(--dk-surface);
-}
-#desktop .dk-paper {
-  background: var(--dk-chrome);
-  box-shadow: 0 0 0 1px var(--dk-hair), 0 12px 24px -14px #06112D99;
-}
-#desktop .dk-thumb:is(:focus-visible, :hover) .dk-paper {
-  box-shadow: 0 0 0 1px var(--dk-muted), 0 16px 27px -14px #06112DAA;
-}
-#desktop .dk-strip i { background: #868D99 }
-#desktop .poster span {
-  color: var(--dk-cream);
-  background: var(--dk-surface);
-}
-#desktop #dk-panel {
-  color: var(--dk-cream);
-  background: var(--dk-chrome);
-  border-color: var(--dk-hair);
-  box-shadow: 0 26px 72px -16px #06112D99;
-}
-#desktop #dk-panel::backdrop { background: rgb(7 20 47 / .66) }
-#desktop .dk-titlebar {
-  background: var(--dk-chrome);
-  box-shadow: none;
-}
-#desktop .dk-titlebar [data-close]:hover { background: var(--dk-hair) }
-#desktop .dk-snapshot .dk-content, #desktop #dk-panel > .dk-content {
-  --dk-muted: #3F4E68;
-  --dk-line: rgb(15 33 68 / .18);
-  --dk-ring: var(--dk-surface);
-  background: var(--dk-cream);
-  color: var(--dk-surface);
-  scrollbar-color: rgb(15 33 68 / .4) transparent;
-}
-#desktop .preview-question { border-color: var(--dk-line) }
-#desktop .dk-faq summary:focus-visible { outline-offset: -2px }
+#desktop :is(#desk-task,#wl-email):focus { border-color:var(--dk-muted); box-shadow:0 0 0 1px var(--dk-muted) }
+#desktop :is(#desk-task,#wl-email)::placeholder { color:#b4bdce; opacity:1 }
+#desktop #wl-email[aria-invalid=true] { border-color:#ffb796; box-shadow:none }
+#desktop #wl-error { color:#ffb796 }
+#desktop #wl-info,#desktop #wl-next { color:#d5dae4 }
+#desktop [type=submit] { background:var(--dk-cream);color:var(--dk-surface) }
+#desktop [type=submit]:hover { background:#fff }

@@ -2,32 +2,6 @@
 #routeNav.running #playback{background:#1d3443;color:#ffefda}
 #playback svg{width:19px;height:19px}
 #routeNav #shortcut{margin-left:2px}
-#desktop .dk-rail{grid-template-rows:auto;}
-#desktop [data-key="about"]{--dk-icon:#c3d6fd;--dk-symbol:#143565}
-#desktop .dk-thumb:nth-child(2){--dk-y:-13deg;--dk-side:right;translate:calc(121% - 121% * var(--cards)) 0}
-#desktop .dk-snapshot .poster{position:relative;display:grid;place-items:center}
-#desktop .poster img{width:100%;height:100%;object-fit:cover}
-#desktop .poster span{position:absolute;bottom:18px;right:17px;font-size:23px;background:#1f2426;color:#fffaee;padding:6px 13px;border-radius:12px}
-#desktop .preview-question{display:flex;align-items:center;justify-content:space-between;font-size:23px;letter-spacing:-.025em;font-weight:510;height:58px;border-bottom:1px solid #d6cec3}
-#desktop .preview-question:last-child{border:0}
-#desktop .dk-content .dk-faq{margin:0}
-#desktop .dk-content .dk-faq details:first-child{border-top:none}
-#desktop .dk-content .dk-faq details:last-child{border-bottom:none}
-#desktop #dk-panel>.dk-content{padding-block:clamp(13px,3vh,33px)}
-#desktop .dk-center{gap:min(5.3vh,58px)}
-#desktop #join{
-  display:inline-flex;align-items:center;justify-content:center;gap:14px;
-  font-weight:550;font-size:clamp(16px,1.25vw,22px);line-height:1.22;
-  color:#18272e;background:#faedda;border-radius:100px;
-  min-height:48px;padding:.95em 1.65em;transition:background .16s
-}
-#desktop #join svg{width:1.23em;height:1.23em;transition:transform .18s}
-#desktop #join:is(:hover,:focus-visible){background:#e6ff4f}
-#desktop #join:is(:hover,:focus-visible) svg{transform:translateX(3px)}
-#desktop button:focus-visible{outline-offset:3px}
-#desktop .dk-thumb:focus-visible{border-radius:8px}
-#desktop .dk-bar button:focus-visible{outline-offset:-1px}
-#desktop #join:focus-visible{border-radius:100px}
 html:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
 #waitlist-dialog{
@@ -66,20 +40,12 @@ dialog{overscroll-behavior:contain}
 #waitlist-dialog button[type=submit]:hover{background:var(--accent)}
 #waitlist-dialog button:disabled{opacity:.72;cursor:progress}
 #waitlist-dialog [data-success]{outline:0}
-@media (max-width:740px) and (orientation:portrait), (max-width:900px) and (min-height:820px) {
-  #desktop .dk-thumb:nth-child(2){translate:0 calc(45vh - 45vh * var(--cards))}
-  #desktop .dk-center{gap:min(4vh,30px)}
-  #desktop .dk-space{gap:min(9.5vh,80px)}
-  #desktop #dk-question{font-size:min(10.3vw,6.6vh,67px)}
-  #desktop .dk-rail{gap:9vw}
-}
 @media (max-width:380px){
   #routeNav button,#routeNav a{min-width:36px}
   #routeNav #shortcut{font-size:12px;padding:0 6px}
   #promise .compare{font-size:clamp(12px,3.55vw,14px)}
 }
 @media (max-height:550px) and (orientation:landscape) {
-  #desktop #join{padding:.75em 1.2em;min-height:40px;font-size:14px}
   #waitlist-dialog{padding:18px 26px}
   #waitlist-dialog h2{font-size:36px}
   #waitlist-dialog form{margin-top:11px}
@@ -122,8 +88,6 @@ dialog{overscroll-behavior:contain}
 #watch:focus-visible{outline:3px solid #fff3e3;outline-offset:3px}
 #watch:is(:hover,:focus-visible) svg{background:var(--accent);transform:scale(1.045)}
 #watch:active svg{transform:scale(.97)}
-#desktop .dk-bar .dk-home{display:flex;align-items:center;padding:0 8px;min-height:44px;margin-left:-8px;touch-action:manipulation}
-#desktop .dk-bar .dk-home:focus-visible{outline-offset:0}
 @media (max-aspect-ratio:8699/10000) {
   #watch{--diameter:clamp(52px,min(16vw,7.6vh),78px);margin-top:-12px}
   #watch span{font-size:clamp(13px,3.55vw,16px);top:calc(100% + .32em)}

@@ -5,10 +5,22 @@
   const entry=dialog.querySelector('[data-entry]'),success=dialog.querySelector('[data-success]')
   const endpoint=form.dataset.endpoint||'/api/waitlist'
   let pending=false, done=false
+  const content=document.getElementById('signup-content')
+  const visible=()=>dialog.open || (content.parentElement!==dialog && !content.closest('[inert]'))
+  const focus=()=>{
+    if(!visible())return
+    const target=form.inert?dialog.querySelector('[data-close]'):done?success:email
+    target.focus({preventScroll:true})
+  }
+  // One form, including its pending request and confirmation, travels with the camera.
+  function mount(slot){
+    const target=slot||dialog
+    if(content.parentElement!==target)target.append(content)
+  }
+  window.waitlist={mount}
   window.openWaitlist=()=>{
-    if(dialog.open)return
-    dialog.showModal()
-    ;(form.inert?dialog.querySelector('[data-close]'):done?success:email).focus({preventScroll:true})
+    if(!dialog.open && content.parentElement===dialog)dialog.showModal()
+    focus()
   }
   dialog.querySelector('[data-close]').onclick=()=>dialog.close()
   const outside=e=>{
@@ -23,7 +35,7 @@
     alert.textContent=text
     if(text===error){
       email.setAttribute('aria-invalid','true')
-      if(dialog.open)email.focus({preventScroll:true})
+      if(visible())email.focus({preventScroll:true})
     }else email.removeAttribute('aria-invalid')
   }
   email.oninput=()=>message('')
@@ -52,7 +64,7 @@
       success.hidden=false
       dialog.setAttribute('aria-labelledby','wl-result')
       dialog.setAttribute('aria-describedby','wl-next')
-      if(dialog.open)success.focus({preventScroll:true})
+      if(visible())success.focus({preventScroll:true})
     }catch{message('We couldn’t confirm your signup. Please try again.')}
     finally{
       clearTimeout(timer)
